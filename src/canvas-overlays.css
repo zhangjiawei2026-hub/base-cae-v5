@@ -1,0 +1,20 @@
+/* Canvas overlays (labels, origin, corner indicator, post-processing panel). Owned by canvas stream. */
+.real-canvas{position:absolute;inset:0;overflow:hidden}
+.canvas-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;font:12px/1.2 Consolas,"SFMono-Regular",monospace}
+.canvas-labels>span{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.canvas-labels .cl-node,.canvas-labels .cl-el{padding:0 3px;border-radius:3px;color:#4d6178;background:#ffffffd9}
+.canvas-labels .cl-node{color:#3b6fb0}
+.canvas-labels .cl-el{color:#5a6b7d}
+.canvas-labels .cl-sel{color:#7a5410;background:#fff6dc;border:1px solid #e0a63c;padding:0 4px;z-index:1;font-weight:600}
+.canvas-labels .cl-origin{color:#5b6b7d;background:#ffffffcc;padding:0 3px;border-radius:3px}
+.canvas-labels .cl-axis{font-weight:600}
+.label-density-hint{display:none;position:absolute;left:14px;top:12px;z-index:4;max-width:calc(100% - 100px);padding:3px 8px;border:1px solid #e3d3aa;border-radius:4px;background:#fffaebf2;color:#7a5f1f;font-size:12px;line-height:1.5;pointer-events:none}
+.corner-indicator{position:absolute;left:14px;bottom:14px;width:64px;height:64px;z-index:3;pointer-events:none;opacity:.8;overflow:visible}
+.corner-indicator text{font:600 12px Consolas,monospace}
+.result-legend-v4{position:absolute;right:56px;top:12px;z-index:5;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #d6e1ee;border-radius:5px;background:#fffffff5;box-shadow:0 2px 8px #34495e14;color:#3d526b}
+.result-legend-v4 .legend-title{font-size:13px}
+.result-legend-v4 .legend-body{display:flex;gap:8px;align-items:flex-start}
+.result-legend-v4 .legend-bar{width:16px;display:flex;flex-direction:column;border:1px solid #c9d5e2;flex:none}
+.result-legend-v4 .legend-bar>i{display:block;width:100%}
+.result-legend-v4 .legend-ticks{display:flex;flex-direction:column;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#55667c;min-width:52px}
+.result-legend-v4 .legend-sample{align-self:flex-start;padding:2px 6px;border-radius:3px;background:#fff2d8;color:#8a5a12;font-size:12px}

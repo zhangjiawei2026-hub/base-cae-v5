@@ -1,0 +1,28 @@
+/* Customer brief 2026-10-29: visible overflow controls, vector navigation, canvas tone. */
+.app-shell .overflow-strip{display:flex;align-items:stretch;min-width:0;gap:3px;overflow:hidden;padding:0}
+.app-shell .overflow-strip>.overflow-track{display:flex;align-items:stretch;min-width:0;flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.app-shell .overflow-track::-webkit-scrollbar{display:none}
+.app-shell .overflow-track>*{flex-shrink:0}
+.app-shell .overflow-strip>.overflow-step{display:flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;min-width:28px;margin:3px 0;padding:0;border:1px solid #C8D6E8;border-radius:4px;background:#E8F0FC;color:#123F91;cursor:pointer;box-shadow:none}
+.app-shell .overflow-step .chevron-svg{width:18px;height:18px;stroke-width:2}
+.app-shell .overflow-strip>.overflow-step:hover:not(:disabled){background:#D9E7FA;border-color:#9CB7DD}
+.app-shell .overflow-strip>.overflow-step:disabled{background:#F4F7FA;border-color:#E1E7EE;color:#B4BFCD;cursor:default}
+.app-shell .overflow-step:focus-visible{outline:2px solid #123F91;outline-offset:-3px}
+.app-shell .menubar>.menu-items{flex:1;min-width:0}
+.app-shell .menu-items .overflow-track>.menu-item{white-space:nowrap}
+.app-shell .revision-ribbon>.ribbon-command-groups{flex:1;min-width:0}
+.app-shell .ribbon-command-groups>.overflow-track{align-items:stretch}
+.app-shell .ribbon-command-groups>.overflow-step{align-self:stretch;margin:6px 2px}
+.app-shell .project-subtabs .overflow-track>button,.app-shell .editor-categories .overflow-track>button{white-space:nowrap;min-width:62px;flex:1;padding:0 12px;border:0;background:transparent;color:#64748B;font:inherit;cursor:pointer}
+.app-shell .project-subtabs .overflow-track>button.active,.app-shell .editor-categories .overflow-track>button.active{background:#EDF4FE;color:#123F91;font-weight:600;border-radius:4px}
+.app-shell .project-subtabs.overflow-strip,.app-shell .editor-categories.overflow-strip{height:42px;min-height:42px;padding:3px 5px;border-bottom:1px solid #DCE4EE}
+.app-shell .editor-categories .overflow-track>button{min-width:56px;padding:0 10px}
+.app-shell .viewport{background:#EDF2F7!important}
+.app-shell .viewport .view-navigator{width:108px;height:108px;padding:5px;border:1px solid #D4DEEB;border-radius:6px;background:#FFFFFF;box-shadow:0 2px 8px #24364D08}
+.app-shell .viewport .view-navigator>.view-nav-grid{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px)}
+.app-shell .view-navigator .view-nav-button{width:32px;height:32px;padding:4px;color:#123F91;border-radius:4px}
+.app-shell .view-navigator .view-nav-button svg{width:24px;height:24px;fill:currentColor;stroke:none;stroke-width:0}
+.app-shell .view-navigator :is(.view-nav-iso-left,.view-nav-iso-right,.view-nav-front,.view-nav-back) svg{width:24px;height:24px;stroke:none;stroke-width:0}
+.app-shell .view-navigator .view-nav-button .view-center-label{font-size:10.5px;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:0;fill:currentColor;stroke:none}
+.app-shell .view-navigator .view-nav-button.active{background:#E3EDFB!important}
+@media(prefers-reduced-motion:reduce){.app-shell .overflow-track{scroll-behavior:auto}}

@@ -1,0 +1,439 @@
+/* UI consistency layer · 2026-10-17
+   Component states only: preserve each view's layout and semantic artwork/colors. */
+:root {
+  --ui-brand: #123f91;
+  --ui-text: #1f2937;
+  --ui-muted: #64748b;
+  --ui-border: #d9e2eb;
+  --ui-hover: #edf4fe;
+  --ui-danger: #c5464a;
+  --ui-danger-soft: #fff1f0;
+  --ui-focus: rgba(18, 63, 145, .24);
+}
+
+body { color: var(--ui-text); }
+
+/* Buttons: keep primary and dangerous actions distinct; disabled always wins. */
+:is(.app-shell, .ant-modal-root) .ant-btn:not(.ant-btn-primary):not(.ant-btn-dangerous):not(:disabled):not(.ant-btn-disabled):hover,
+:is(.app-shell, .ant-modal-root) button.plain:not(:disabled):not([aria-disabled="true"]):hover {
+  color: var(--ui-brand);
+  border-color: var(--ui-border);
+  background-color: var(--ui-hover);
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled):not(.ant-btn-disabled) {
+  color: #fff;
+  background: var(--ui-brand);
+  border-color: var(--ui-brand);
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled):not(.ant-btn-disabled):hover {
+  color: #fff;
+  background: #0d3278 !important;
+  border-color: #0d3278 !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled):not(.ant-btn-disabled):active {
+  color: #fff;
+  background: #0a2860 !important;
+  border-color: #0a2860 !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-dangerous:not(:disabled):not(.ant-btn-disabled):hover {
+  color: var(--ui-danger) !important;
+  border-color: var(--ui-danger) !important;
+  background: var(--ui-danger-soft) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-dangerous.ant-btn-primary:not(:disabled):not(.ant-btn-disabled) {
+  color: #fff;
+  background: var(--ui-danger);
+  border-color: var(--ui-danger);
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-dangerous.ant-btn-primary:not(:disabled):not(.ant-btn-disabled):hover {
+  color: #fff !important;
+  background: #b53338 !important;
+  border-color: #b53338 !important;
+}
+/* AntD ghost primary (pre-processing) stays outlined; only the analysis action is solid. */
+:is(.app-shell, .ant-modal-root) .ant-btn-primary.ant-btn-background-ghost:not(:disabled):not(.ant-btn-disabled) {
+  color: var(--ui-brand) !important;
+  background: transparent !important;
+  border-color: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-primary.ant-btn-background-ghost:not(:disabled):not(.ant-btn-disabled):hover {
+  color: var(--ui-brand) !important;
+  background: var(--ui-hover) !important;
+  border-color: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-primary.ant-btn-background-ghost:not(:disabled):not(.ant-btn-disabled):active {
+  color: var(--ui-brand) !important;
+  background: #e2ecf9 !important;
+  border-color: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-primary.ant-btn-background-ghost:not(:disabled):not(.ant-btn-disabled) .glyph:not(.ai-mark) {
+  color: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn-primary.ant-btn-background-ghost:not(:disabled):not(.ant-btn-disabled) .glyph:not(.ai-mark) [class^="gl-"] {
+  stroke: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn:disabled,
+:is(.app-shell, .ant-modal-root) .ant-btn.ant-btn-disabled,
+:is(.app-shell, .ant-modal-root) button:disabled,
+:is(.app-shell, .ant-modal-root) button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn:not(.ant-btn-primary):not(.ant-btn-dangerous):disabled,
+:is(.app-shell, .ant-modal-root) .ant-btn:not(.ant-btn-primary):not(.ant-btn-dangerous).ant-btn-disabled {
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-btn:disabled:hover,
+:is(.app-shell, .ant-modal-root) .ant-btn.ant-btn-disabled:hover,
+:is(.app-shell, .ant-modal-root) button:disabled:hover,
+:is(.app-shell, .ant-modal-root) button[aria-disabled="true"]:hover {
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+
+/* Native toolbar controls remain unboxed when disabled. */
+:is(.app-shell, .ant-modal-root) button.plain:disabled,
+:is(.app-shell, .ant-modal-root) button.plain[aria-disabled="true"],
+:is(.app-shell, .ant-modal-root) .ribbon-tool:disabled,
+:is(.app-shell, .ant-modal-root) .ribbon-tool[aria-disabled="true"],
+:is(.app-shell, .ant-modal-root) .viewport-tool-rail > button:disabled,
+:is(.app-shell, .ant-modal-root) .viewport-tool-rail > button[aria-disabled="true"],
+:is(.app-shell, .ant-modal-root) .nine-views button:disabled,
+:is(.app-shell, .ant-modal-root) .nine-views button[aria-disabled="true"] {
+  color: #94a3b8 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* revision-v5 sets every glyph/path blue (or white in primary buttons) with !important.
+   Neutralize only glyph artwork inside disabled controls; AI brand marks and canvas legends stay intact. */
+:is(.app-shell, .ant-modal-root) :is(.ant-btn:disabled, .ant-btn.ant-btn-disabled, button:disabled, button[aria-disabled="true"]) .glyph:not(.ai-mark) {
+  color: #94a3b8 !important;
+  --glyph-accent: #94a3b8 !important;
+}
+:is(.app-shell, .ant-modal-root) :is(.ant-btn:disabled, .ant-btn.ant-btn-disabled, button:disabled, button[aria-disabled="true"]) .glyph:not(.ai-mark) [class^="gl-"] {
+  stroke: #94a3b8 !important;
+}
+:is(.app-shell, .ant-modal-root) :is(.ant-btn:disabled, .ant-btn.ant-btn-disabled, button:disabled, button[aria-disabled="true"]) .glyph:not(.ai-mark) :is(.gl-f, .gl-gf, .gl-s) {
+  fill: #94a3b8 !important;
+  stroke: none !important;
+}
+:is(.app-shell, .ant-modal-root) :is(.ant-btn:disabled, .ant-btn.ant-btn-disabled, button:disabled, button[aria-disabled="true"]) .glyph:not(.ai-mark) :is(.gl-d, .gl-n, .gl-h, .gl-a, .gl-b, .gl-r, .gl-g) {
+  fill: none !important;
+}
+
+/* One visible keyboard ring, without affecting mouse focus. */
+:is(.app-shell, .ant-modal-root) :where(button, [role="button"]):focus-visible,
+.ant-select-dropdown :where(.ant-select-item):focus-visible {
+  outline: 2px solid var(--ui-brand);
+  outline-offset: 2px;
+}
+:is(.app-shell, .ant-modal-root) .ant-input:focus-visible,
+:is(.app-shell, .ant-modal-root) .ant-input-affix-wrapper:focus-visible,
+:is(.app-shell, .ant-modal-root) .ant-input-number:focus-visible,
+:is(.app-shell, .ant-modal-root) .ant-select-focused .ant-select-selector,
+:is(.app-shell, .ant-modal-root) .ant-input-affix-wrapper-focused {
+  border-color: var(--ui-brand);
+  box-shadow: 0 0 0 2px var(--ui-focus);
+}
+
+/* Inputs and selects, including controls inside dialogs and editors. */
+:is(.app-shell, .ant-modal-root) .ant-input:hover,
+:is(.app-shell, .ant-modal-root) .ant-input-number:hover,
+:is(.app-shell, .ant-modal-root) .ant-input-affix-wrapper:hover,
+:is(.app-shell, .ant-modal-root) .ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: #8ea9cf;
+}
+:is(.app-shell, .ant-modal-root) .ant-input::placeholder,
+:is(.app-shell, .ant-modal-root) textarea.ant-input::placeholder { color: #94a3b8; }
+:is(.app-shell, .ant-modal-root) .ant-input:disabled,
+:is(.app-shell, .ant-modal-root) .ant-input-number-disabled,
+:is(.app-shell, .ant-modal-root) .ant-select-disabled .ant-select-selector,
+:is(.app-shell, .ant-modal-root) .ant-input-affix-wrapper-disabled {
+  color: #94a3b8;
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+/* Ant Design 6 draws checkbox box/check on span.ant-checkbox itself, not .ant-checkbox-inner. */
+:is(.app-shell, .ant-modal-root) span.ant-checkbox.ant-checkbox-checked:not(.ant-checkbox-disabled),
+:is(.app-shell, .ant-modal-root) span.ant-checkbox.ant-checkbox-indeterminate:not(.ant-checkbox-disabled) {
+  background-color: var(--ui-brand) !important;
+  border-color: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover span.ant-checkbox,
+:is(.app-shell, .ant-modal-root) .ant-radio-wrapper:not(.ant-radio-wrapper-disabled):hover .ant-radio {
+  border-color: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) span.ant-radio.ant-radio-checked:not(.ant-radio-disabled) {
+  border-color: var(--ui-brand) !important;
+  background-color: #fff !important;
+}
+:is(.app-shell, .ant-modal-root) span.ant-radio.ant-radio-checked:not(.ant-radio-disabled)::after {
+  background-color: var(--ui-brand) !important;
+}
+:is(.app-shell, .ant-modal-root) .ant-checkbox-wrapper-disabled,
+:is(.app-shell, .ant-modal-root) .ant-radio-wrapper-disabled { color: #94a3b8; cursor: not-allowed; }
+:is(.app-shell, .ant-modal-root) .manager-form-error[role="alert"] {
+  color: var(--ui-danger);
+  background: var(--ui-danger-soft);
+  border-color: #f2c7c8;
+}
+
+/* Selection is a single pale-blue surface. Table severity/status backgrounds remain semantic. */
+:is(.app-shell, .ant-modal-root) .ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected,
+:is(.app-shell, .ant-modal-root) .ant-select-item-option-selected:not(.ant-select-item-option-disabled),
+:is(.app-shell, .ant-modal-root) .ant-dropdown-menu-item-selected,
+:is(.app-shell, .ant-modal-root) .ant-menu-item-selected,
+:is(.app-shell, .ant-modal-root) .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--ui-brand);
+}
+:is(.app-shell, .ant-modal-root) .ant-select-item-option-selected:not(.ant-select-item-option-disabled),
+:is(.app-shell, .ant-modal-root) .ant-dropdown-menu-item-selected,
+:is(.app-shell, .ant-modal-root) .ant-menu-item-selected { background: var(--ui-hover); }
+:is(.app-shell, .ant-modal-root) .ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected { background: var(--ui-hover) !important; }
+:is(.app-shell, .ant-modal-root) .ant-tree .ant-tree-node-content-wrapper:hover,
+:is(.app-shell, .ant-modal-root) .ant-select-item-option-active:not(.ant-select-item-option-disabled),
+:is(.app-shell, .ant-modal-root) .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):hover,
+:is(.app-shell, .ant-modal-root) .ant-dropdown-menu-submenu-title:not(.ant-dropdown-menu-item-disabled):hover,
+:is(.app-shell, .ant-modal-root) .ant-table-tbody > tr:not(.ant-table-row-selected):hover > td {
+  color: var(--ui-brand);
+  background: var(--ui-hover);
+}
+:is(.app-shell, .ant-modal-root) .ant-table-tbody > tr.ant-table-row-selected > td,
+:is(.app-shell, .ant-modal-root) .central-table .project-selected-row > td,
+:is(.app-shell, .ant-modal-root) .project-data-table .project-selected-row > td,
+:is(.app-shell, .ant-modal-root) .project-selected-row > td { background: var(--ui-hover) !important; }
+:is(.app-shell, .ant-modal-root) .central-table .project-selected-row > td:first-child,
+:is(.app-shell, .ant-modal-root) .project-selected-row > td:first-child { box-shadow: inset 2px 0 0 var(--ui-brand); }
+:is(.app-shell, .ant-modal-root) .ant-table-thead > tr > th { color: var(--ui-muted); border-color: var(--ui-border); }
+:is(.app-shell, .ant-modal-root) .ant-table-tbody > tr > td { border-color: #e8edf3; }
+
+/* Portal-rendered menus, selects, date pickers and popovers inherit the same palette. */
+.ant-dropdown,
+.ant-select-dropdown,
+.ant-picker-dropdown,
+.ant-popover,
+.ant-tooltip,
+.ant-modal-root,
+.ant-message,
+.ant-notification { --brand: var(--ui-brand); }
+.ant-dropdown .ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-picker-dropdown .ant-picker-panel,
+.ant-popover .ant-popover-inner { border-color: var(--ui-border); }
+.ant-dropdown .ant-dropdown-menu-item-selected,
+.ant-dropdown .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):hover,
+.ant-dropdown .ant-dropdown-menu-submenu-title:not(.ant-dropdown-menu-item-disabled):hover,
+.ant-select-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled),
+.ant-select-dropdown .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  color: var(--ui-brand);
+  background: var(--ui-hover);
+}
+.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner {
+  color: #fff;
+  background: var(--ui-brand);
+}
+
+/* Named local selected/active controls; exclude disabled controls even if stale state classes remain. */
+:is(.app-shell, .ant-modal-root) .ribbon-tool.is-toggled:not(:disabled):not([aria-disabled="true"]),
+:is(.app-shell, .ant-modal-root) .view-button.selected:not(:disabled),
+:is(.app-shell, .ant-modal-root) .viewport-tool-rail > button.active:not(:disabled):not([aria-disabled="true"]),
+:is(.app-shell, .ant-modal-root) .nine-views button.active:not(:disabled):not([aria-disabled="true"]),
+:is(.app-shell, .ant-modal-root) .quick-toolbar .plain.is-toggled:not(:disabled):not([aria-disabled="true"]),
+:is(.app-shell, .ant-modal-root) .quick-toolbar .ant-btn-text.is-active:not(:disabled):not(.ant-btn-disabled):not([aria-disabled="true"]) {
+  color: var(--ui-brand) !important;
+  background: var(--ui-hover) !important;
+}
+:is(.app-shell, .ant-modal-root) .ribbon-tool.is-toggled:not(:disabled):not([aria-disabled="true"]) .ribbon-icon { color: var(--ui-brand); }
+:is(.app-shell, .ant-modal-root) .viewport-tool-rail > button.active:disabled,
+:is(.app-shell, .ant-modal-root) .viewport-tool-rail > button.active[aria-disabled="true"],
+:is(.app-shell, .ant-modal-root) .nine-views button.active:disabled,
+:is(.app-shell, .ant-modal-root) .nine-views button.active[aria-disabled="true"] {
+  color: #94a3b8 !important;
+  border-color: transparent !important;
+  background: #f8fafc !important;
+}
+:is(.app-shell, .ant-modal-root) :where(.ant-btn, button, .ant-input, .ant-input-number, .ant-select-selector):focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Single-row post-processing settings; compact controls and persistent actions. */
+.app-shell .post-panel {
+  overflow: hidden;
+}
+.app-shell .post-panel-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  gap: 12px;
+  min-width: 0;
+  overflow: visible;
+}
+.app-shell .post-panel-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  margin-left: 8px;
+  padding-left: 10px;
+  border-left: 1px solid var(--ui-border);
+}
+.app-shell .post-panel-controls > *,
+.app-shell .post-panel-actions > * { flex: 0 0 auto; }
+.app-shell .post-panel label.ant-checkbox-wrapper { gap: 0; }
+
+/* Client screenshot revisions: compact AI welcome and matching toolbar arrows. */
+.app-shell .ai-welcome h3 { margin-top:4px; }
+.app-shell .quick-toolbar :is(.quick-measure,.quick-selection) .chevron-svg { color:var(--ui-brand); }
+.revision-v5 .viewport:has(.post-panel) .nine-views,
+.app-shell .viewport:has(.post-panel) .corner-indicator {
+  bottom:calc(var(--post-panel-height,40px) + 24px)!important;
+}
+
+.app-shell .quick-toolbar .quick-selection:is(.is-toggled,[aria-expanded="true"]) {
+  color:var(--ui-brand)!important;
+  background:var(--ui-hover)!important;
+  box-shadow:none;
+}
+.app-shell .quick-toolbar .quick-selection:focus:not(:focus-visible) { outline:none;box-shadow:none; }
+.app-shell .post-panel { gap:6px;padding:5px 8px;container-type:inline-size; }
+.app-shell .post-panel label { gap:4px; }
+.app-shell .post-panel .ant-select { min-width:0;width:64px; }
+.app-shell .post-panel .ant-radio-button-wrapper { padding-inline:6px; }
+.app-shell .post-panel-actions { gap:4px;margin-left:0;padding-left:6px; }
+.app-shell .post-panel-actions .ant-btn { padding-inline:6px; }
+/* Tight canvas widths preserve the same row and full control labels. */
+@container (max-width:760px) {
+ .app-shell .post-panel-controls { gap:10px; }
+ .app-shell .post-panel label { gap:3px; }
+ .app-shell .post-panel .ant-radio-button-wrapper { padding-inline:4px; }
+ .app-shell .post-panel .ant-select { width:60px; }
+ .app-shell .post-panel-actions { gap:2px;padding-left:4px; }
+ .app-shell .post-panel-actions .ant-btn { padding-inline:4px; }
+}
+
+.app-shell .post-panel .post-font-select { width:76px; }
+
+/* 21:58 client annotations: quiet toolbar surfaces and one editor left edge. */
+.app-shell.revision-v5 :is(.menubar,.revision-ribbon,.quick-toolbar) {
+ border-bottom-color:var(--ui-border)!important;
+ box-shadow:none;
+}
+.app-shell.revision-v5 .ribbon-group:not(:last-child) { border-right-color:var(--ui-border)!important; }
+.app-shell.revision-v5 .ribbon-group::after,
+.app-shell.revision-v5 .menu-item.active::after,
+.app-shell .left-dock[data-side]::before { display:none!important; }
+.app-shell.revision-v5 .menu-item.active { background:var(--ui-hover); }
+.app-shell.revision-v5 .ribbon-tool,
+.app-shell.revision-v5 .ribbon-tool:is(:hover,:active,.is-toggled),
+.app-shell.revision-v5 .quick-toolbar .plain,
+.app-shell.revision-v5 .quick-toolbar .plain:is(:hover,:active,.is-toggled) {
+ border-color:transparent!important;
+ box-shadow:none;
+}
+.app-shell .editor-scroll > .project-object-editor { padding-inline:0;text-align:left; }
+
+/* 22:03 screenshot 140232: use one smaller type size across post controls. */
+.app-shell .post-panel,
+.app-shell .post-panel :is(.ant-select,.ant-select-content,.ant-select-selection-item,.ant-radio-button-wrapper,.ant-checkbox-wrapper,.ant-btn),
+.post-panel-select-dropdown .ant-select-item { font-size:12px!important; }
+
+/* Keep the dense-ID notice in its own top-left viewport lane. The nine-view
+   card stays top-right in model mode and bottom-left above the post bar. */
+.app-shell .viewport .label-density-hint {
+  top:52px!important;
+  bottom:auto!important;
+  left:12px!important;
+  right:auto!important;
+  width:fit-content;
+  max-width:calc(100% - 250px)!important;
+}
+
+/* All popup lists share the same state palette, including body portals.
+   Keep hover, current item, keyboard activity, danger and disabled independent. */
+.ant-dropdown .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):not(.ant-dropdown-menu-item-danger):is(:hover,:active,.ant-dropdown-menu-item-active,.ant-dropdown-menu-item-selected),
+.ant-dropdown .ant-dropdown-menu-submenu:not(.ant-dropdown-menu-submenu-disabled) > .ant-dropdown-menu-submenu-title:is(:hover,:active),
+.ant-select-dropdown .ant-select-item-option:not(.ant-select-item-option-disabled):is(:hover,:active,.ant-select-item-option-active,.ant-select-item-option-selected),
+.ant-menu .ant-menu-item:not(.ant-menu-item-disabled):not(.ant-menu-item-danger):is(:hover,:active,.ant-menu-item-active,.ant-menu-item-selected),
+.ant-menu .ant-menu-submenu:not(.ant-menu-submenu-disabled) > .ant-menu-submenu-title:is(:hover,:active) {
+ color:var(--ui-brand)!important;
+ background:var(--ui-hover)!important;
+}
+.ant-dropdown .ant-dropdown-menu-item.ant-dropdown-menu-item-danger:not(.ant-dropdown-menu-item-disabled),
+.ant-menu .ant-menu-item.ant-menu-item-danger:not(.ant-menu-item-disabled) { color:var(--ui-danger)!important; }
+.ant-dropdown .ant-dropdown-menu-item.ant-dropdown-menu-item-danger:not(.ant-dropdown-menu-item-disabled):is(:hover,:active,.ant-dropdown-menu-item-selected),
+.ant-menu .ant-menu-item.ant-menu-item-danger:not(.ant-menu-item-disabled):is(:hover,:active,.ant-menu-item-selected) { background:var(--ui-danger-soft)!important; }
+.ant-dropdown .ant-dropdown-menu-item.ant-dropdown-menu-item-disabled,
+.ant-dropdown .ant-dropdown-menu-submenu-disabled > .ant-dropdown-menu-submenu-title,
+.ant-select-dropdown .ant-select-item-option.ant-select-item-option-disabled,
+.ant-menu .ant-menu-item.ant-menu-item-disabled,
+.ant-menu .ant-menu-submenu-disabled > .ant-menu-submenu-title {
+ color:#94a3b8!important;background:transparent!important;border-color:transparent!important;
+ cursor:not-allowed;
+}
+:is(.ant-dropdown-menu-item-disabled,.ant-dropdown-menu-submenu-disabled,.ant-menu-item-disabled) .glyph:not(.ai-mark) [class^="gl-"] { stroke:#94a3b8!important; }
+:is(.ant-dropdown-menu-item-danger,.ant-menu-item-danger):not([aria-disabled="true"]) .glyph:not(.ai-mark) [class^="gl-"] { stroke:currentColor!important; }
+.ant-dropdown :is(.ant-dropdown-menu-item,.ant-dropdown-menu-submenu-title):focus-visible,
+.ant-menu :is(.ant-menu-item,.ant-menu-submenu-title):focus-visible {
+ outline:1px solid var(--ui-brand);outline-offset:-2px;
+}
+.app-shell .ant-checkbox-wrapper-disabled:hover,
+.ant-modal-root .ant-checkbox-wrapper-disabled:hover { color:#94a3b8!important;background:transparent!important; }
+:is(.app-shell,.ant-modal-root) .ant-checkbox.ant-checkbox-disabled { background:#f8fafc!important;border-color:#e2e8f0!important; }
+.ant-tree .ant-tree-treenode-disabled .ant-tree-node-content-wrapper:is(:hover,.ant-tree-node-selected),
+.ant-tree .ant-tree-node-content-wrapper.ant-tree-node-content-wrapper-disabled:is(:hover,.ant-tree-node-selected) { color:#94a3b8!important;background:transparent!important; }
+
+/* 22:27 screenshot 141119: text tools use the same unboxed selected surface. */
+.app-shell.revision-v5 .quick-toolbar { gap:6px; }
+.app-shell.revision-v5 .quick-toolbar > .ant-btn-text {
+ padding-inline:6px;gap:4px;border-color:transparent!important;box-shadow:none!important;
+}
+.app-shell.revision-v5 .quick-toolbar > .ant-btn-text:is(:hover,:active,.is-active,:focus) {
+ border-color:transparent!important;box-shadow:none!important;
+}
+.app-shell.revision-v5 .quick-toolbar > .ant-btn-text:focus:not(:focus-visible) { outline:none!important; }
+.app-shell.revision-v5 .quick-toolbar > .ant-btn-text:focus-visible {
+ outline:1px solid var(--ui-brand)!important;outline-offset:-2px;
+}
+.app-shell.revision-v5 .quick-toolbar .quick-opacity { gap:4px; }
+
+/* Optical hierarchy: quiet corners, directional frames and a centered cube. */
+.app-shell .viewport .view-navigator{box-sizing:border-box;width:100px;height:100px;padding:4px;background:rgba(255,255,255,.96);border:1px solid #e1e7ef;border-radius:6px;box-shadow:none;opacity:1}
+.app-shell .viewport .view-navigator>.view-nav-grid{display:grid;grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px);gap:0;padding:0;background:none;border:0}
+.app-shell .view-navigator .view-nav-button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:0;padding:2px;background:transparent;border:1px solid transparent;border-radius:5px;color:#7b8798;transition:background .12s,color .12s}
+.app-shell .view-navigator .view-nav-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0;color:inherit}
+.app-shell .view-navigator :is(.view-nav-iso-left,.view-nav-iso-right,.view-nav-front,.view-nav-back) svg{width:20px;height:20px;stroke-width:1.5}
+.app-shell .view-navigator .view-face{stroke:currentColor;stroke-opacity:.62;fill:none}
+.app-shell .view-navigator .view-facing-edge{stroke:currentColor;stroke-width:2;fill:none}
+.app-shell .view-navigator .view-cube-top{fill:currentColor;fill-opacity:.04}
+.app-shell .view-navigator .view-cube-side{fill:currentColor;fill-opacity:.08;stroke:none}
+.app-shell .view-navigator .view-nav-button:is(.active,:hover){background:var(--ui-hover)!important;border-color:transparent!important;color:var(--ui-brand)!important;box-shadow:none!important}
+.app-shell .view-navigator .view-nav-button:is(.active,:hover) .view-face{stroke-opacity:.85}
+.app-shell .view-navigator .view-nav-button:focus-visible{outline:1px solid var(--ui-brand);outline-offset:-2px;color:var(--ui-brand)}
+.app-shell .view-navigator .view-nav-button:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.app-shell .view-navigator .view-nav-button{transition:none}}
+
+/* Keep the stage/ID strip scrollable without a persistent horizontal track. */
+.app-shell.revision-v5 .viewport .viewport-top{scrollbar-width:none;-ms-overflow-style:none}
+.app-shell.revision-v5 .viewport .viewport-top::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Title identity spacing and log label alignment, per customer markup. */
+.app-shell .titlebar .title-identity{display:flex;align-items:center;gap:8px;flex:none}
+.app-shell .titlebar .title-identity .brand{height:28px;display:flex;align-items:center}
+.app-shell .titlebar .title-identity .brand-divider{margin:0;height:19px;flex:0 0 1px;align-self:center}
+.app-shell .titlebar .title-identity>strong{display:flex;align-items:baseline;gap:5px;font-size:20px;font-weight:600;line-height:28px;white-space:nowrap;color:#24364d}
+.app-shell .log-body .log-severity{display:inline-flex;align-items:center;gap:6px;line-height:20px;vertical-align:middle;white-space:nowrap}
+.app-shell .log-body .log-severity>.sev-icon{display:block;flex:0 0 14px;width:14px;height:14px;margin:0;vertical-align:initial;color:var(--ui-brand)}
+.app-shell .log-body .log-severity>span{display:block;line-height:20px}

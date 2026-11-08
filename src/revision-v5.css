@@ -1,0 +1,233 @@
+/* 10.15 review. Brand blue is provisional pending the official railway brand token. */
+/* 10.17: 品牌色 = 客户官方色板「深科技蓝 #123F91」（品牌色板-PPT主题.png，客户复核确认）。单一来源清单见 src/brand.js，换色需同步三处： */
+/*   1) src/brand.js 的 BRAND_BLUE（App.jsx 的 colorPrimary 引用它） */
+/*   2) 本文件 :root{--brand:...}（--brand 放 :root 让 portal 渲染的下拉/弹窗也能解析） */
+/*   3) 本文件 .revision-v5{--brand:...} */
+/*   CSS 无法引用 JS，注释清单是当前最稳妥方案，不要过度设计。 */
+:root{--brand:#123F91;
+  /* 10.17 客户要求：全站悬停/选中统一浅蓝 #edf4fe，文字/图标主题蓝 #123F91。
+     覆盖 refresh.css 的 :root 变量（本文件后加载，同优先级胜出），所有 var() 消费者一次收敛。 */
+  --bc-hover:#edf4fe;--bc-active:#edf4fe;--bc-blue:#123F91;--bc-blue-strong:#123F91}
+.revision-v5{--brand:#123F91;--line:#dce4ec;--soft:#edf4fe}
+.revision-v5 .titlebar{background:#e4edf7;border-bottom:1px solid #cad8e8}
+.revision-v5 .menubar{background:#fff;min-height:38px}
+.revision-v5 .menu-item{padding:0 17px;font-weight:500}
+/* 10.17 客户复核：激活页签只保留 refresh.css 的 ::after 圆角指示条（单层），此处曾叠加 box-shadow 双层蓝线，已去掉 */
+.revision-v5 .menu-item.active{color:var(--brand)}
+/* 10.19: explicit large commands and paired small commands, matching the customer sketch. */
+.revision-v5 .revision-ribbon{height:64px!important;min-height:64px!important;padding:3px 10px!important;background:#fff;align-items:center;border-bottom:1px solid var(--line)}
+.revision-v5 .ribbon-command-groups{display:flex;gap:0;overflow:auto;align-items:stretch;flex:1}
+.revision-v5 .ribbon-group{display:flex!important;flex:0 0 auto;flex-direction:column!important;gap:0!important;height:56px!important;min-height:56px!important;padding:0 8px!important;border-right:1px solid var(--line)}
+.revision-v5 .ribbon-group::after{display:none!important}
+.revision-v5 .ribbon-group:last-child{border-right:0}
+.revision-v5 .ribbon-tools{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch;gap:4px!important;height:56px!important;min-height:56px!important}
+.revision-v5 .ribbon-tool{display:flex!important;flex:0 0 auto;flex-direction:column!important;align-items:center!important;justify-content:center;gap:2px;padding:2px 7px!important;height:56px!important;min-height:56px!important;min-width:58px!important;width:auto!important;border:1px solid transparent!important;border-radius:4px;font-size:11px!important;white-space:nowrap}
+.revision-v5 .ribbon-tool:hover{background:var(--soft)!important;border-color:transparent!important}
+.revision-v5 .ribbon-tool.is-toggled{background:var(--soft)!important;border-color:#bed2e9!important}
+.revision-v5 .ribbon-icon{display:flex!important;align-items:center;justify-content:center;background:none!important;border:0!important;width:24px!important;height:24px!important;flex-shrink:0}
+.revision-v5 .ribbon-icon .glyph{width:24px!important;height:24px!important}
+.revision-v5 .ribbon-label{display:flex!important;align-items:center;justify-content:center;gap:3px;font-size:12px!important;line-height:16px!important;max-width:none!important;overflow:visible!important}
+.revision-v5 .ribbon-label>svg{flex-shrink:0;width:10px;height:10px}
+.revision-v5 .ribbon-column{display:flex;flex-direction:column;justify-content:center;flex:0 0 auto;height:56px;gap:4px}
+.revision-v5 .ribbon-column.is-stacked .ribbon-tool{flex-direction:row!important;justify-content:flex-start;gap:5px;height:26px!important;min-height:26px!important;min-width:0!important;padding:2px 7px!important}
+.revision-v5 .ribbon-column.is-stacked .ribbon-icon,.revision-v5 .ribbon-column.is-stacked .ribbon-icon .glyph{width:17px!important;height:17px!important}
+.revision-v5 .ribbon-column.is-stacked .ribbon-label{justify-content:flex-start}
+/* 10.17: glyph brand rules are app-global (not scoped to .revision-v5) so portal-rendered dropdown menus keep the unified icon color. */
+.glyph{color:var(--brand)!important;--glyph-accent:var(--brand)}
+.glyph [class^="gl-"]{stroke:var(--brand)!important}
+.glyph .gl-f{fill:var(--brand)!important;fill-opacity:.10;stroke:none!important}
+.glyph .gl-s{fill:var(--brand)!important;stroke:none!important}
+/* 10.17 客户复核：树选中态统一为主题蓝。antd Tree 默认选中底是灰（colorBgTextActive），右栏 .project-browser 树无 .tree-scroll 覆盖故露灰；此处全局统一，同优先级下本文件最后加载覆盖 styles/refresh 旧蓝。 */
+/* 10.17 客户要求：全站悬停/选中态统一浅蓝 #edf4fe + 文字/图标主题蓝。以下为硬编码旧色组件的全局收敛（危险红 #fff1f0 属语义色，保留；表格活动行金 #fff5db 已在客户节点表复核中改为浅蓝，见文件末段）。 */
+/* 10.17 客户复核：菜单页签悬停只变文字色（refresh.css 原设计），不再出浅蓝底框；浅蓝底仅用于工具按钮/列表项 */
+.menu-item:hover{background:transparent!important;color:var(--brand)!important}
+.compact-tabs button:hover{background:#edf4fe!important;color:var(--brand)!important}
+.statusbar button:hover,.statusbar .status-active{color:var(--brand)!important;background:#edf4fe!important}
+.ribbon-catalog:hover,.command-center-tabs button:hover,.command-center-tabs button.active,.command-result:hover,.command-result.keyboard-active,.module-ribbon button:not(.ant-btn):hover{background:#edf4fe!important;color:var(--brand)!important}
+.ai-suggestion:hover{background:#edf4fe!important}
+.viewport-tool-rail>button:hover,.viewport-tool-rail>button.active{background:#edf4fe!important;color:var(--brand)!important}
+.nine-views button:hover,.nine-views button.active{background:#edf4fe!important;color:var(--brand)!important;border-color:#b8cfe9!important}
+.project-subtabs button.active,.editor-categories button.active{background:#edf4fe!important;color:var(--brand)!important}
+.edit-command-list>button:hover{background:#edf4fe!important}
+.model-data-table tbody tr:hover,.central-table tbody tr:hover,.central-table tr:focus-within{background:#edf4fe!important}
+.definition-import:hover{border-color:var(--brand)!important;color:var(--brand)!important}
+.nav-actions>.ant-btn.ai-on,.nav-actions>.ant-btn:has(.ai-symbol):hover{background:#edf4fe!important}
+.primary-pane-tabs button.active{color:var(--brand)!important;border-bottom-color:var(--brand)!important}
+.review-doc-head button.active,.review-right-tabs .active{color:var(--brand)!important;border-color:var(--brand)!important}
+/* antd 组件默认悬停灰（controlItemBgHover/colorBgTextHover）收敛 */
+.ant-btn-text:hover,.ant-btn-link:hover{background:#edf4fe!important}
+/* 10.17 渲染审计补漏：文档页签选中/悬停、stage 描边按钮、复选框悬停 */
+/* 10.17 客户复核：原补漏规则无差别把所有 document-tab 强制成浅蓝底，吞掉了悬停态（常态=悬停色，无变化）。
+   改为三态分离：激活=浅蓝底+主题蓝字；非激活常态=透明底+中性字；非激活悬停=浅蓝底+主题蓝字（悬停态）。 */
+.document-tab:not(.inactive){background:#edf4fe!important;color:var(--brand)!important;border-bottom-color:var(--brand)!important}
+.document-tab.inactive{background:transparent!important;color:#5b6b7e!important}
+.document-tab.inactive:hover{background:#edf4fe!important;color:var(--brand)!important}
+.table-doc-tab button:hover{color:#c5464a!important;background:#fff1f0!important;border-radius:2px}
+.canvas-analysis-actions .ant-btn-default:hover,.canvas-analysis-actions .ant-btn-background-ghost:hover{background:#edf4fe!important;color:var(--brand)!important}
+.ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover{background:#edf4fe;border-radius:4px}
+.icon-accent .glyph .gl-a,.icon-accent .glyph .gl-r{stroke:#c5464a!important}
+/* 10.17 客户复核：下拉菜单图标与文字同量级（菜单字号 14px）。图标槽与 glyph 显式定尺寸（菜单 portal 渲染，故全局）。 */
+.ant-dropdown-menu-item-icon,.ant-dropdown-menu-submenu-title-icon{display:inline-flex!important;align-items:center;justify-content:center;width:16px;height:16px;min-width:16px;font-size:16px}
+.ant-dropdown-menu-item-icon .glyph,.ant-dropdown-menu-submenu-title-icon .glyph{width:15px!important;height:15px!important}
+/* 10.17 客户复核：下拉展开后箭头要有交互反馈——翻转 180°。 */
+.chevron-svg{transition:transform .18s ease}
+.layout-trigger.is-open .glyph{transform:rotate(180deg)}
+.revision-v5 .quick-toolbar{height:38px;min-height:38px;display:flex;align-items:center;gap:9px;padding:0 16px;background:#f8fafc;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+.revision-v5 .quick-toolbar .ant-select{width:122px;flex:none}
+.quick-divider{height:18px;width:1px;background:#d3dce6;margin:0 5px}
+.revision-v5 .viewport-top{display:flex;flex-wrap:wrap;flex-direction:row;justify-content:center;align-items:center;gap:8px;padding-right:0}
+.revision-v5 .stage-selection-bar{flex:0 1 auto;margin:0!important;gap:5px}
+.revision-v5 .canvas-analysis-actions{display:flex;gap:5px;align-items:center}
+.revision-v5 .canvas-analysis-actions .ant-btn{height:28px;font-size:12px;padding:0 9px}
+.revision-v5 .viewport-header{flex-basis:100%;border:0!important;min-height:0;padding:0!important;margin:0!important}
+.revision-v5 .viewport-status-row,.revision-v5 .left-footer,.revision-v5 .selection-summary{display:none!important}
+.revision-v5 .nine-views{left:auto!important;right:54px!important;bottom:auto!important;top:52px!important;opacity:.96}
+.revision-v5 .statusbar .coordinates{display:none}
+.revision-v5 .python-panel{display:flex;flex-direction:column;gap:8px;padding:12px}
+.revision-v5 .python-panel textarea{min-height:76px;font:12px/1.6 ui-monospace,monospace}
+.revision-v5 .python-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:auto;border:0;padding:0}
+.revision-v5 .python-side pre{flex-basis:100%;margin:0;background:#f4f7fa;padding:8px;min-height:24px}
+.revision-v5 .manager-modal .manager-banner{display:none}
+@media(max-width:1450px){.revision-v5 .menu-item{padding:0 12px}.revision-v5 .ribbon-group{padding:0 6px!important}.revision-v5 .ribbon-tool{padding:0 5px!important}}
+
+.revision-v5 .project-selection{display:none}
+
+.revision-v5 .ant-btn-primary .glyph{color:#fff!important}
+.revision-v5 .ant-btn-primary .glyph [class^="gl-"]{stroke:#fff!important}
+.revision-v5 .docked-form .engineering-preview{display:block;margin-top:14px;padding:10px;background:#f7f9fc;border:1px solid #e1e7ef;border-radius:4px}
+.revision-v5 .docked-form .parameter-preview{display:block;width:100%;max-height:110px}
+.revision-v5 .docked-form .engineering-preview p,.revision-v5 .engineering-selection{display:none}
+
+.revision-v5 .docked-form .engineering-fields{gap:10px}
+.revision-v5 .docked-form .engineering-field{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:6px}
+.revision-v5 .docked-form .engineering-field>span:first-child{font-size:12px;line-height:18px}
+.revision-v5 .docked-form .engineering-field .ant-select,.revision-v5 .docked-form .engineering-field .ant-input-number{width:100%;min-width:0}
+.revision-v5 .docked-form .engineering-field .field-create-link{grid-column:2;justify-self:start;padding:0;font-size:11px;height:18px}
+/* Screenshot-aligned 10.15 forms */
+.focused-dialog .engineering-context,.focused-dialog .vertical-field,.focused-dialog .engineering-preview{display:none!important}
+.focused-dialog .engineering-dialog-grid{display:block}
+.focused-fields{display:flex;flex-direction:column;gap:10px}
+.review-fieldset{margin:0;padding:10px;border:1px solid #dbe3ec;border-radius:4px;min-width:0}
+.review-fieldset legend{font-size:12px;font-weight:600;color:#495d74;width:auto;padding:0 5px;margin:0}
+.review-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:7px;align-items:center;margin:7px 0;font-size:12px}
+.review-row>div{min-width:0}.review-row .ant-input-number,.review-row .ant-select{width:100%}
+.review-row .ant-radio-wrapper{font-size:12px;margin-inline-end:7px}
+.review-with-action{display:flex;gap:5px}.review-with-action .ant-select,.review-with-action .ant-input{flex:1;min-width:0}
+.review-property{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:5px;align-items:center}
+.review-property .ant-select{min-width:0}.review-property .ant-checkbox-wrapper{font-size:11px}
+.review-checks,.review-dofs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.review-dofs{grid-template-columns:repeat(3,1fr)}.review-checks .ant-checkbox-wrapper,.review-dofs .ant-checkbox-wrapper{font-size:12px}
+.review-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.review-presets .ant-btn{font-size:12px;padding:0 7px}
+.review-sketch{width:100%;height:90px;margin:5px 0;background:#f5f8fc;border-radius:3px}.review-sketch text{font:11px sans-serif;fill:#61778e}
+.review-fieldset>.ant-select{width:100%}.review-fieldset small{font-size:10px;color:#8391a3}
+.load-value-grid{display:grid;grid-template-columns:24px 1fr 1fr;gap:7px;margin:10px 0;font-size:11px;align-items:center}
+.load-value-grid .ant-input-number{width:100%}.review-pair{display:flex;gap:5px}.review-option{display:flex;justify-content:space-between;align-items:center;min-height:32px;border-bottom:1px solid #edf1f6}.review-note{color:#738196;font-size:12px}
+.revision-v5 .removed-status-grid{display:none!important}
+.revision-v5 .viewport-top{flex-wrap:nowrap;gap:5px;justify-content:center;overflow:visible}
+.revision-v5 .viewport-top .stage-selection-bar{min-width:0;flex:1}
+.revision-v5 .viewport-top .id-field{min-width:0}.revision-v5 .viewport-top .id-field input{min-width:35px;width:65px}
+.revision-v5 .canvas-analysis-actions{flex-shrink:0}.revision-v5 .canvas-analysis-actions .ant-btn{padding:0 6px;font-size:11px}
+.revision-v5 .viewport-header:empty{display:none}
+.material-design-block{display:grid;grid-template-columns:100px 1fr;gap:15px;align-items:center;padding:12px 0;border-block:1px solid #e1e7ef;margin-bottom:10px}
+.material-design-block svg{width:100%;height:90px}.material-design-block .manager-form-row{grid-template-columns:60px 1fr}.material-source-note{display:block;color:#7d8a9a;line-height:1.5;margin:8px 0 12px}
+.icon-review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0 20px}.icon-review-grid section{background:#f6f9fc;padding:12px;border:1px solid #e0e7ef;border-radius:5px}.icon-review-grid h4{margin:0 0 15px;font-size:13px}.icon-review-grid section>div{display:flex;justify-content:space-between;gap:5px}.icon-review-grid figure{margin:0;text-align:center;font-size:11px}.icon-review-grid .command-icon{height:44px;width:44px}.icon-review-grid figcaption{margin-top:7px}.icon-review-grid.pure .glyph path{stroke:var(--brand)!important}.icon-review-grid.accent figure:last-child svg{filter:drop-shadow(1px 1px 0 #c95d55)}
+.model-review-comparison{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}.model-review-comparison section{padding:12px;background:#f5f8fc;border:1px solid #e2e8ef;border-radius:4px;font-size:12px}.model-review-comparison svg{width:100%;height:105px}.quick-opacity{display:flex;align-items:center;gap:5px;font-size:13px}.quick-opacity .ant-select{width:72px!important}
+
+/* Verified toolbar state and compact stage controls. */
+.revision-v5 .quick-toolbar{gap:5px}
+.revision-v5 .quick-toolbar .plain{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:26px;height:28px;border:1px solid transparent;border-radius:3px}
+.revision-v5 .quick-toolbar .plain.is-toggled{background:#e4effc;border-color:#b8cfe9;color:var(--brand)}
+.revision-v5 .quick-toolbar .plain:disabled{opacity:.35;cursor:default}
+.revision-v5 .quick-measure{font-size:13px;padding:0 6px;color:#1f1f1f}
+.revision-v5 .viewport-top .stage-selection-bar{flex-wrap:nowrap!important;max-width:none!important;gap:4px!important}
+.revision-v5 .viewport-top .stage-picker{width:auto!important;flex:0 1 auto;min-width:0}
+.revision-v5 .viewport-top .stage-picker .ant-select{width:120px!important;min-width:80px}
+.revision-v5 .viewport-top .id-field .ant-input{width:64px!important}
+.revision-v5 .viewport-top{overflow-x:auto;justify-content:flex-start}
+.revision-v5 .viewport-top .stage-selection-bar{flex:0 0 auto}
+.polygon-selection-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.polygon-selection-overlay polygon{fill:#1677ff22;stroke:#1677ff;stroke-width:1}
+
+.revision-v5 .quick-toolbar .quick-measure{width:auto;min-width:74px}
+.revision-v5 .quick-toolbar button.quick-selection{width:40px}
+
+.gravity-draft-table{display:flex;flex-direction:column}.gravity-draft-table>div:first-child{order:2;margin-top:8px}
+
+/* 10.17 客户复核：九视图卡片采用「非 post=右上 / post=左下」定位，遵循客户 10.15 意见。
+   旧规则用 !important 同时写 top+right，把 post 模式（left:86,bottom:60,right:auto）覆盖成
+   top+right+left+bottom 全约束 → 卡片被横向拉伸（实测 875px 宽）并压住右侧图例。 */
+.revision-v5 .nine-views{left:auto!important;right:54px!important;bottom:auto!important;top:52px!important;opacity:.96}
+.revision-v5 .viewport:has(.post-panel) .nine-views{left:86px!important;right:auto!important;bottom:60px!important;top:auto!important}
+.revision-v5 .viewport-top .stage-picker .ant-select{width:108px!important}
+.revision-v5 .viewport-top .id-field .ant-input{width:54px!important}
+/* 10.17 树选中态统一浅蓝（antd Tree 默认选中为灰 colorBgTextActive） */
+.ant-tree .ant-tree-node-selected{background:#edf4fe!important;color:var(--brand)!important}
+/* 10.17 客户复核：AI 输入框聚焦时里层 textarea 的 antd 蓝色光环要去掉——只保留 .ai-input-box 外框一层焦点反馈 */
+.ai-input-box textarea.ant-input,.ai-input-box textarea.ant-input:hover,.ai-input-box textarea.ant-input:focus,.ai-input-box textarea.ant-input-focused{border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important}
+/* 10.17 客户复核（节点表截图）：行悬停/选中统一浅蓝 #edf4fe；可编辑单元格输入态描边用主题蓝 #123F91。
+   ① 选中行原为金 #fff5db（docks/customer.css 的 .project-selected-row>td），且金底画在 td 上会盖住 tr 的悬停浅蓝 → 悬停选中行仍显金。改浅蓝 + 首列左侧 2px 主题蓝竖条保留选择标识。
+   ② 单元格输入框（.central-table .ant-input）idle 描边透明是设计内（就地编辑），但 customer.css 的 border-color:transparent 优先级压过 antd css-var 的 :where() 焦点规则，聚焦只剩一圈灰影 rgba(3,39,71,.25)。此处显式补主题蓝描边 + 浅蓝光环。
+   ③ 输入框悬停给浅蓝底，提示可编辑（与行悬停一致）。 */
+.central-table .project-selected-row>td{background:#edf4fe!important}
+.central-table .project-selected-row>td:first-child{box-shadow:inset 2px 0 0 var(--brand)!important}
+.central-table .ant-input:hover{background:#edf4fe!important}
+.central-table .ant-input:focus,.central-table .ant-input-focused{border-color:var(--brand)!important;box-shadow:0 0 0 2px rgba(18,63,145,.15)!important;outline:none!important}
+
+/* 10.17 客户复核（快捷工具条「显示设置」截图）：text button 悬停态不规范——背景已浅蓝但文字未跟变主题蓝；
+   且弹窗打开期间按钮无激活指示。补三态：hover=浅蓝底+主题蓝字；:active=稍深浅蓝 #e4effc；
+   .is-active（弹窗打开中）=浅蓝底+主题蓝字持续指示。 */
+.revision-v5 .quick-toolbar .ant-btn-text:hover{background:#edf4fe!important;color:var(--brand)!important}
+.revision-v5 .quick-toolbar .ant-btn-text:active{background:#e4effc!important;color:var(--brand)!important}
+.revision-v5 .quick-toolbar .ant-btn-text.is-active{background:#edf4fe!important;color:var(--brand)!important}
+.revision-v5 .quick-toolbar .quick-opacity{align-items:center;gap:6px}
+.revision-v5 .quick-toolbar .quick-opacity .ant-select{margin-left:0}
+/* 10.17 客户复核（显示设置弹窗截图）：表单行内部无间距——label 文字与控件紧贴；
+   原生 input[type=color] 未样式化（1px 黑边/0 圆角）。弹窗经 portal 渲染，用全局类。 */
+.display-options label{display:flex;align-items:center;gap:10px}
+.display-options label input[type="color"]{width:44px;height:28px;flex:none;padding:2px;border:1px solid #d9e2eb;border-radius:4px;background:#fff;cursor:pointer}
+.display-options label input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+.display-options label input[type="color"]::-webkit-color-swatch{border:none;border-radius:2px}
+.display-options label .ant-input-number{flex:none;margin:0 4px}
+.display-options .ant-input-number:hover{border-color:var(--brand)!important}
+/* 10.17 修正：antd 新版 checkbox 无 .ant-checkbox-inner 元素，方框画在 .ant-checkbox span 自身
+   （实测勾选态 boxBg=#2c589e 旧蓝，且 antd cssinjs 运行时注入规则同带 !important，普通双类压不住，
+   故加元素选择器提到 (0,3,1)）。选中态/悬停态挂 .ant-checkbox；hover 文字色全局生效
+   （快捷工具条与弹窗内 checkbox 均适用）。 */
+.ant-checkbox-wrapper:not(.ant-checkbox-wrapper-disabled):hover{color:var(--brand)!important}
+span.ant-checkbox.ant-checkbox-checked:not(.ant-checkbox-disabled){background-color:var(--brand)!important;border-color:var(--brand)!important}
+span.ant-checkbox:not(.ant-checkbox-disabled):hover{border-color:var(--brand)!important}
+
+/* 10.17 客户复核（全面扫描补漏）：① 九视图按钮无 hover 反馈；② select 下拉项 hover 文字未跟变主题蓝
+   （57 行规则只收了 border 没收 color）；③ default 按钮 hover 文字旧蓝 #2c589e、主按钮 hover 旧派生 #2c589e。 */
+.nine-views button:hover{background:#edf4fe!important;color:var(--brand)!important;border-color:#b8cfe9!important}
+.ant-select-item-option-active:not(.ant-select-item-option-disabled){color:var(--brand)!important}
+.ant-btn.ant-btn-default:hover{color:var(--brand)!important}
+.ant-btn-primary:hover{background:#0d3278!important;border-color:#0d3278!important}
+.ant-btn-primary:active{background:#0a2860!important;border-color:#0a2860!important}
+
+/* 10.17 客户复核（后处理面板截图）：复选框「显示图例」方框与文字间距过大。根因：docks.css 的
+   .post-panel label{gap:6px} 本为表单标签设计，但 antd Checkbox 的 wrapper 也是 <label>，
+   被误命中——在文字 span 原生 ~8.7px 内距上又叠 6px flex gap，实测总间距 14.7px（规范值 8.7px，
+   与快捷工具条 antd 原生复选框一致）。取消复选框 wrapper 的 flex gap 恢复原生间距。 */
+.post-panel label.ant-checkbox-wrapper{gap:0}
+
+/* 10.17 客户复核（后处理面板截图）：一排文字三套字号不和谐。根因（computed style 实测）：
+   ① 面板底 docks.css .post-panel{font-size:12px} → 四个表单标签（结果类型/表现/图例/字号）12px；
+   ② antd 控件走 ConfigProvider token fontSize:13 → select 值/线图/填充/色带/渐变/checkbox/按钮 13px；
+   ③ Tag 用 --ant-font-size-sm 变量（cssVar 派生 10px）→ 示例标签 10px。
+   红框圈住的「表现/线图/填充」正是 12 与 13 的混排。统一到全站基准 13px（与快捷工具条、正文一致）。 */
+.post-panel{font-size:13px}
+.post-panel .post-panel-tag{font-size:13px}
+
+/* Review: portal content follows the chosen icon tone; semantic buttons keep their meaning. */
+body:has(.app-shell.icon-accent) .ant-dropdown .glyph .gl-a,body:has(.app-shell.icon-accent) .ant-dropdown .glyph .gl-r{stroke:#c5464a!important}
+.ant-btn-primary .glyph [class^="gl-"]{stroke:currentColor!important}
+.ant-btn-dangerous:hover{color:#c5464a!important;border-color:#c5464a!important}
+.ant-btn-dangerous.ant-btn-primary:hover{color:white!important;background:#b53338!important;border-color:#b53338!important}
+.ant-btn-dangerous .glyph,.ant-btn-dangerous .glyph [class^="gl-"]{color:inherit!important;stroke:currentColor!important}
+.icon-review-grid.accent .glyph .gl-a,.icon-review-grid.accent .glyph .gl-r{stroke:#c5464a!important}
+.icon-review-grid.accent figure:last-child svg{filter:none}
+
+.ant-btn-primary .glyph{color:#fff!important}
+/* Pure-blue and blue/red icon proposals do not reuse the model's result legend gradient. */
+.glyph .gl-gf{fill:var(--brand)!important;fill-opacity:.12;stroke:none!important}

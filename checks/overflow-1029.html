@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Base CAE 溢出交互检查</title>
+<div id="root"></div>
+<script type="module">
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {OverflowStrip} from '/src/OverflowStrip.jsx';
+import '/src/customer-1029.css';
+const h=React.createElement;
+const menus=['项目','视图','结构','节点/单元','属性','边界','荷载','分析','结果','设计','特色','工具'];
+function Demo(){const [picked,setPicked]=React.useState('项目');return h('main',{className:'app-shell',style:{height:'auto',minWidth:0,padding:32,fontFamily:'sans-serif',color:'#24364d'}},h('h2',{},'顶部菜单 · 窄宽度检查'),h('p',{},'使用系统同一 OverflowStrip 组件，固定 420px 宽度，检查翻页与末项可达。'),h('div',{style:{width:420,border:'1px solid #d4deeb',background:'#fff',height:44}},h(OverflowStrip,{label:'顶部菜单',className:'menu-items'},menus.map(name=>h('button',{key:name,onClick:()=>setPicked(name),style:{height:42,minWidth:64,whiteSpace:'nowrap',border:0,background:name===picked?'#edf4fe':'white',color:'#123f91'}},name)))),h('p',{role:'status'},'已选择：'+picked));}
+createRoot(document.getElementById('root')).render(h(Demo));
+</script></html>

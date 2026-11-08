@@ -1,0 +1,43 @@
+/* Native desktop density: extra pixels go to the canvas, never CSS zoom. */
+@media(min-width:1800px) and (min-height:900px){
+ body{font-size:14px}
+ .titlebar{height:48px;min-height:48px}.titlebar>strong{font-size:20px}
+ .menubar{height:46px;min-height:46px}.menu-item{font-size:14px;padding:0 18px}
+ .command-search-trigger{width:240px;height:32px;font-size:13px}
+ .ribbon{height:60px;min-height:60px}.ribbon-tool{width:42px;min-width:42px}
+ .pane-head{height:38px;min-height:38px}.compact-tabs button,.document-tab{font-size:14px}
+ .tree-scroll .ant-tree{font-size:14px}.tree-scroll .ant-tree-node-content-wrapper{min-height:30px}
+ .property-body{padding:14px 16px}.property-title{font-size:14px}
+ .field{min-height:32px;margin:7px 0}.field>span:first-child{font-size:13px;width:92px}
+ .field>.ant-input-number,.field>.ant-select,.field>.ant-input{height:32px}
+ .field .ant-input-number-input{height:30px;font-size:14px}
+ .field-unit,.property-context,.viewport-caption small,.ai-subtitle,.ai-footer{font-size:12px}
+ .viewport-caption{font-size:14px}.viewport-tools{top:18px;right:20px}
+ .view-button{width:34px;height:34px}.viewport-hint,.orientation-controls button{font-size:12px}
+ .log-body table{font-size:13px}.log-body td,.log-body th{padding-top:9px;padding-bottom:9px}
+ .statusbar{height:28px;min-height:28px;font-size:12px}
+ .ai-conversation{padding:20px}.ai-welcome p,.chat{font-size:14px;line-height:1.8}
+ .engineering-field,.command-result b,.definitions-table table{font-size:14px}
+ .engineering-context,.engineering-preview>p,.engineering-selection{font-size:12px}
+ .engineering-dialog-grid{max-height:65vh}.command-results{height:min(48vh,560px)}
+ .module-editor{min-height:460px;max-height:65vh}
+}
+@media(min-width:2300px) and (min-height:1100px){
+ .menu-item{padding:0 22px}.command-search-trigger{width:280px}
+ .workspace{padding:8px 7px 0}.property-body{padding:16px 20px}
+ .tree-search{padding:12px 14px}.tree-scroll{padding-left:12px;padding-right:12px}
+ .viewport-caption{top:24px;left:28px}.viewport-tools{top:20px;right:24px}
+ .selection-chip{left:28px}.orientation-controls{right:24px;bottom:18px}
+ .ai-conversation{padding:24px}.module-editor{min-height:540px}
+}
+.ant-modal{max-width:calc(100vw - 48px)}
+.ant-modal-body{min-width:0}.module-ribbon{overflow-x:auto;flex-wrap:nowrap}.module-ribbon>.ant-btn{flex-shrink:0}
+
+/* Customer-requested titlebar color; menu and command strip retain white. */
+.titlebar{background:#e4edf7;border-bottom-color:#cad8e8}
+.titlebar>strong,.project-name{color:#24364d}
+.project-name span{color:#65768a}
+.titlebar .brand-divider{background:#b9cadc}
+.titlebar .prototype-tag{background:#d9e5f2;color:#65768a}
+.titlebar .window-controls{color:#52657c}
+.titlebar .window-controls>.command-icon:last-child{color:#d9363e}

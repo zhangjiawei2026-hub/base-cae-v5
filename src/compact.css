@@ -1,0 +1,100 @@
+/* Compact review variant: reduce whitespace, retain type, glyphs and splitter hit areas. */
+.titlebar{height:42px;min-height:42px;padding:0 16px;gap:14px}
+.menubar{height:38px;min-height:38px;padding:0 12px;gap:12px}
+.menu-items{gap:2px}
+.menu-item{padding:0 14px}
+.nav-actions{gap:8px}
+.ribbon{height:50px;min-height:50px;padding:5px 8px;gap:4px}
+.ribbon-group{height:38px;padding-right:6px}
+.ribbon-group::after{top:8px;height:22px}
+.ribbon-tools{height:38px;gap:2px}
+.ribbon-tool{width:38px;min-width:38px;height:38px}
+.ribbon-end{height:38px;padding:0 2px}
+.workspace{padding:4px 4px 0}
+.pane-head{height:32px;min-height:32px}
+.pane-head>b,.ai-head>b{padding-left:10px}
+.compact-tabs button{padding:0 13px}
+.document-tab{padding:0 14px;gap:6px}
+.tree-search{padding:6px 8px}
+.tree-scroll{padding:0 6px 8px}
+.property-body{padding:9px 12px}
+.property-title{margin-bottom:6px}
+.property-context{margin-bottom:8px}
+.field{gap:6px;margin:3px 0}
+.vertical-field{gap:6px;margin:8px 0 12px}
+.section-fields{padding-bottom:8px}
+.property-body:has(> .section-fields)>.form-actions{margin:0 -12px;padding:7px 12px;gap:6px}
+.section-library{padding:14px;gap:6px;margin-bottom:10px}
+.module-form{padding:12px}
+.module-form>.ant-btn{margin-top:12px}
+.result-checks{gap:12px;margin:10px 0}
+.view-list{padding:9px;gap:5px}
+.viewport-caption{top:14px;left:16px;gap:5px}
+.viewport-tools{top:12px;right:14px;gap:3px}
+.orientation-controls{right:14px;bottom:12px}
+.orientation-controls button{gap:4px;padding:3px 7px}
+.python-panel{padding:6px 10px;gap:10px}
+.log-body td,.log-body th{padding-left:12px;padding-right:12px}
+.ai-subtitle{padding:7px 12px 0}
+.ai-conversation{padding:12px}
+.ai-welcome{padding:10px 0 4px}
+.ai-welcome h3{margin:12px 0 6px}
+.ai-welcome p{margin:0 0 14px}
+.ai-suggest-label{margin-bottom:6px}
+.ai-suggestion{gap:9px;padding:8px 10px 8px 8px;margin-bottom:6px}
+.ai-suggestion>span{gap:2px}
+.chat{gap:8px;margin-bottom:14px}
+.chat>div{padding:7px 10px}
+.ai-thinking{gap:8px;padding-bottom:10px}
+.proposal{padding:10px}
+.proposal>b,.proposal .ant-descriptions{margin-bottom:8px}
+.proposal .ant-descriptions-item-label,.proposal .ant-descriptions-item-content{padding:6px 8px!important}
+.proposal .ant-alert{margin-top:8px}
+.ai-composer{padding:6px 10px 10px}
+.ai-context{margin:6px 8px 0;padding:1px 6px}
+.ai-input-box textarea.ant-input{padding:5px 9px}
+.ai-input-actions{padding:0 6px 6px 9px;gap:6px}
+.ai-footer{padding-top:6px}
+.command-center-tabs{padding:12px 0 10px}
+.command-results{padding:9px 0}
+.command-result{padding:9px 8px;gap:9px}
+.command-result small{margin-top:3px}
+.engineering-context{margin-bottom:11px}
+.engineering-dialog-grid{gap:20px}
+.engineering-fields{gap:10px 12px}
+.engineering-field{gap:5px}
+.engineering-dialog-footer{margin-top:16px;padding-top:11px}
+.preview-label,.engineering-selection{padding:9px 11px}
+.reference-file{padding:11px;gap:8px;margin-top:12px}
+.definitions-toolbar{gap:7px;margin:12px 0}
+.definitions-table th{padding:9px 8px}
+.definitions-table td{padding:8px}
+.display-options{gap:12px;padding:8px 0 14px}
+.module-ribbon{gap:8px;padding:6px 0}
+.module-editor{margin-top:10px}
+.module-editor>aside{padding:12px}
+.module-editor>aside h4{margin-bottom:12px}
+.module-editor .engineering-fields{gap:8px}
+.modal-actions{margin-top:16px}
+.manager-row{padding:12px;gap:10px}
+@media(min-width:1800px) and (min-height:900px){
+ .titlebar{height:42px;min-height:42px}
+ .menubar{height:40px;min-height:40px}
+ .ribbon{height:52px;min-height:52px;padding:6px 8px}
+ .pane-head{height:34px;min-height:34px}
+ .menu-item{padding:0 15px}
+ .tree-scroll .ant-tree-node-content-wrapper{min-height:27px}
+ .field{min-height:32px;margin:4px 0}
+ .log-body td,.log-body th{padding-top:6px;padding-bottom:6px}
+ .ai-conversation{padding:14px}
+}
+@media(min-width:2300px) and (min-height:1100px){
+ .menu-item{padding:0 17px}
+ .property-body{padding:12px 15px}
+ .tree-search{padding:8px 10px}
+ .tree-scroll{padding-left:8px;padding-right:8px}
+ .ai-conversation{padding:16px}
+ .property-body:has(> .section-fields)>.form-actions{margin:0 -15px;padding-left:15px;padding-right:15px}
+}
+@media(max-width:1350px){.menu-item{padding:0 8px}.menubar{gap:8px}.nav-actions{gap:4px}.ribbon-tool{width:36px;min-width:36px}.compact-tabs button{padding:0 11px}}
+@media(max-height:760px){.titlebar{height:38px;min-height:38px}.menubar{height:36px;min-height:36px}.ribbon{height:48px;min-height:48px}.pane-head{height:30px;min-height:30px}.property-body{padding:7px 12px}.field{margin:3px 0}.ai-welcome{padding-top:8px}}

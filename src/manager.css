@@ -1,0 +1,16 @@
+/* Material/section manager and file dialogs. Owned by manager stream. */
+.manager-modal .manager-banner{padding:7px 10px;margin-bottom:6px;background:#fff8e6;border:1px solid #f1dfaa;border-radius:4px;color:#7a5d17;font-size:13px}
+.manager-modal .manager-actions{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.manager-modal .manager-actions-gap{flex:1}
+.manager-modal .ant-table-cell{font-size:13px}
+.manager-record-modal .manager-form{display:grid;gap:10px;max-height:60vh;overflow:auto;padding:2px 4px 2px 0}
+.manager-record-modal .manager-form-row{display:grid;grid-template-columns:120px 220px 1fr;align-items:center;column-gap:12px}
+.manager-record-modal .manager-form-label{font-size:13px;color:#33475d}
+.manager-record-modal .manager-form-control .ant-input,.manager-record-modal .manager-form-control .ant-input-number,.manager-record-modal .manager-form-control .ant-select{width:220px}
+.manager-record-modal .manager-form-hint{font-size:12px;color:#7b8a9b}
+.manager-record-modal .manager-view-alert{margin-bottom:12px}
+.manager-record-modal .manager-properties{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;margin-top:6px;padding-top:10px;border-top:1px solid #e0e7ef;font-size:13px}
+.manager-record-modal .manager-properties>b{grid-column:1/-1;font-size:13px;color:#33475d}
+.manager-record-modal .manager-properties>div{display:contents}
+.manager-record-modal .manager-properties>div>span:first-child{color:#7b8a9b}
+.manager-record-modal .manager-form-error{margin-top:10px;padding:6px 10px;background:#fff1f0;border:1px solid #ffccc7;border-radius:4px;color:#b42318;font-size:13px}
