@@ -26,6 +26,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:sites
+      - name: Include preview pages (navigation / icon gallery)
+        run: |
+          mkdir -p dist/client/preview
+          cp preview/*.html dist/client/preview/
+          cp "preview/Base-CAE-导航.html" dist/client/preview/index.html
+          cp dist/client/index.html "dist/client/preview/Base-CAE-原型预览.html"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
