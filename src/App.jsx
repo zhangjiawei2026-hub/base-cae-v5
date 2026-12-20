@@ -125,11 +125,15 @@ const SELECT_MENU_ITEMS=[
  ['node-selection','点选节点','node'],
  ['range-select','框选','boxSelect'],
  ['polygon-select','多边形选','polygon'],
+ ['cross-select','交叉线选择','crossSelect'],
+ ['point-deselect','点选取消','deselect'],
+ ['box-deselect','框选取消','boxDeselect'],
  ['select-property','按属性选择','property'],
  ['select-position','按位置选择','axes'],
  ['previous-selection','前次选择','historySelect'],
  ['clear-selection','解除选择','deselect'],
 ];
+const selectionTools = ['cross-select', 'point-deselect', 'box-deselect'];
 function Icon({ name, ...props }) {
   if (hasCommandIcon(name)) return <CommandIcon name={name} {...props} />;
   const C = I[ICONS[name] || name] || I.AppstoreOutlined;
@@ -232,7 +236,7 @@ export function App() {
   );
 }
 function Workspace() {
-  const [iconTone,setIconTone]=useState('blue');
+  const [iconTone,setIconTone]=useState(import.meta.env.VITE_ICON_TONE === 'accent' ? 'accent' : 'blue');
   // 图标配色方案同步到 body：antd 下拉菜单/弹窗 portal 到 body，accent 方案需覆盖 portal 内的图标
   useEffect(()=>{document.body.classList.toggle('icon-accent',iconTone==='accent');return()=>document.body.classList.remove('icon-accent')},[iconTone]);
   // 下拉展开状态：展开时箭头翻转（chevron down→up），收起恢复
@@ -454,7 +458,16 @@ function Workspace() {
     setTool("select");
     bridge.current?.mode("select");
   }
+  const removingSelection = tool === 'point-deselect' || tool === 'box-deselect';
   function canvasNodes(ids) {
+    if (removingSelection) {
+      const remove = new Set(ids);
+      setPreviousNodeIds(nodeIds);
+      setPreviousIds(selectedIds);
+      setPreviousSelectionTarget(selectionTarget);
+      setNodeIds(nodeIds.filter(id => !remove.has(id)));
+      return;
+    }
     if (!appendSelection) {
       setPreviousNodeIds(nodeIds);
       setPreviousIds(selectedIds);
@@ -468,6 +481,11 @@ function Workspace() {
     );
   }
   function canvasElements(ids) {
+    if (removingSelection) {
+      const remove = new Set(ids);
+      selectRange(selectedIds.filter(id => !remove.has(id)));
+      return;
+    }
     if (!appendSelection) setNodeIds([]);
     chooseTarget("element");
     selectRange(appendSelection ? [...selectedIds, ...ids] : ids);
@@ -1059,6 +1077,12 @@ function Workspace() {
     if(action.startsWith('boundary-table:')){openTable(action.split(':')[1]);return}
     if(action==='boundary-table'){openTable('supports');return}
     if(action==='select-property'||action==='select-position'){setSelectionDialog(action==='select-property'?'property':'position');return}
+    if (selectionTools.includes(action)) {
+      if (action === 'cross-select') setSelectionTarget('element');
+      setTool(action);
+      bridge.current?.mode(action);
+      return;
+    }
     if(action==='polygon-select'){setTool('polygon');bridge.current?.mode('polygon');msg.info('拖动手绘闭合区域，松开后选择区域内对象');return}
     if(action==='display-settings'||action==='display-options'){setDisplayPanel(action==='display-settings'?'settings':'options');setDisplayOpen(true);return}
     if(action==='measure'){setOpenDlg('measure');return}
@@ -1694,6 +1718,7 @@ function Workspace() {
     const actual = action.startsWith("ledger:")
       ? byId[action.slice(7)]?.action
       : action;
+    if (selectionTools.includes(actual)) return actual === tool;
     if(actual==='rotate-tool')return tool==='rotate';
     if(actual==='pan-tool')return tool==='pan';
     if(actual==='range-select')return tool==='box';
@@ -1728,6 +1753,7 @@ function Workspace() {
         "pan-tool",
         "range-select",
         "polygon-select",
+        ...selectionTools,
         "select-element",
         "node-selection",
         "grid",
@@ -1753,15 +1779,26 @@ function Workspace() {
           ? !hasResult && !post
           : false;
   };
-  // 快捷工具条「选择方式」分裂按钮：主按钮图标/下拉高亮跟随当前选择模式。
-  // 由 tool + selectionTarget 派生（单一事实来源），弹窗选择/前次/解除等一次性动作执行后自动回到持续模式图标。
-  const selMode = tool === 'box' ? 'range-select'
+  // 快捷按钮与选择方式菜单共享当前模式。
+  const selMode = selectionTools.includes(tool) ? tool
+    : tool === 'box' ? 'range-select'
     : tool === 'polygon' ? 'polygon-select'
     : tool === 'select' ? (selectionTarget === 'node' ? 'node-selection' : 'select-element')
     : null;
   const selMenuItem = SELECT_MENU_ITEMS.find(([k]) => k === selMode);
-  const selIcon = selMenuItem?.[2] || 'select';
   const selLabel = selMenuItem?.[1];
+  function quickButton(action,label,icon) {
+    const selected = actionSelected(action);
+    return (
+      <Tooltip title={label} key={action}>
+        <button className={`plain ${selected ? 'is-toggled' : ''}`} aria-label={label}
+          aria-pressed={isToggleAction(action) ? selected : undefined}
+          disabled={commandDisabled(action)} onClick={() => act(action)}>
+          <Icon name={icon}/>
+        </button>
+      </Tooltip>
+    );
+  }
 
   return (
     <div className={`app-shell revision-v5 icon-${iconTone}`}>
@@ -1790,6 +1827,7 @@ function Workspace() {
         <Tag variant="filled" className="prototype-tag">
           v5.1 · 逐项修订
         </Tag>
+        {import.meta.env.VITE_PREVIEW_NAV === 'true' && <a href="./Base-CAE-导航.html" style={{color:"white",fontSize:12,marginRight:12}}>返回导航</a>}
         <Tooltip title="使用说明">
           <button
             className="plain window-help"
@@ -1869,14 +1907,25 @@ function Workspace() {
         {mode==='section'&&<Button type="primary" onClick={()=>exitModule(true)}>保存截面</Button>}
       </div>
       <div className="quick-toolbar" aria-label="显示快捷工具条">
-        {[['fit','适合窗口','fit'],['rotate','旋转','rotate-tool'],['pan','平移','pan-tool'],['zoomIn','放大','zoom-in'],['select','选择单元','select-element'],['boxSelect','框选','range-select'],['eye','全部激活','show-all'],['zoomOut','缩小','zoom-out'],['activate','激活选中','isolate-selection'],['deactivate','钝化选中','hide-selection'],['invert','反向激活','inverse-activation'],['undo','撤销','undo'],['redo','重做','redo']].map(([i,l,a])=><Tooltip title={l} key={a}><button className={`plain ${actionSelected(a)?"is-toggled":""}`} aria-label={l} aria-pressed={isToggleAction(a)?actionSelected(a):undefined} disabled={commandDisabled(a)} onClick={()=>act(a)}><Icon name={i}/></button></Tooltip>)}
-        <Dropdown trigger={['click']} open={quickMeasureOpen} onOpenChange={setQuickMeasureOpen} menu={{items:[{key:'measure',label:'点到点 · 节点距离',icon:<Icon name="measure"/>}],onClick:({key})=>{act(key);setQuickMeasureOpen(false)}}}><button className="plain quick-measure" aria-expanded={quickMeasureOpen} aria-label="测量方式"><Icon name="measure"/>测量<Chevron dir={quickMeasureOpen?'up':'down'}/></button></Dropdown>
-        <Dropdown classNames={{root:'selection-dropdown'}} trigger={['click']} open={quickSelOpen} onOpenChange={setQuickSelOpen} menu={{selectable:true,selectedKeys:selMode?[selMode]:[],items:SELECT_MENU_ITEMS.map(([key,label,icon])=>({key,label,icon:<Icon name={icon}/>})),onClick:({key})=>{act(key);setQuickSelOpen(false)}}}><button className={`plain quick-selection ${selMode?"is-toggled":""}`} aria-expanded={quickSelOpen} aria-label={selLabel?`选择方式 · 当前${selLabel}`:'选择方式'}><Icon name={selIcon}/><Chevron dir={quickSelOpen?'up':'down'}/></button></Dropdown>
+        {[
+          ['fit','适合窗口','fit'], ['rotate','旋转','rotate-tool'], ['pan','平移','pan-tool'],
+          ['zoomIn','放大','zoom-in'], ['zoomOut','缩小','zoom-out'],
+          ['activate','激活选中','isolate-selection'], ['deactivate','钝化选中','hide-selection'],
+          ['invert','反向激活','inverse-activation'], ['activateAll','全部激活','show-all']
+        ].map(([icon,label,action]) => quickButton(action,label,icon))}
+        <Dropdown trigger={['click']} open={quickMeasureOpen} onOpenChange={setQuickMeasureOpen} menu={{items:[{key:'measure',label:'点到点 · 节点距离',icon:<Icon name="distP2P"/>}],onClick:({key})=>{act(key);setQuickMeasureOpen(false)}}}><button className="plain quick-measure" aria-expanded={quickMeasureOpen} aria-label="测量方式"><Icon name="measure"/>测量<Chevron dir={quickMeasureOpen?'up':'down'}/></button></Dropdown>
+        <span className="quick-divider"/>
+        {quickButton('undo','撤销','undo')}
+        {quickButton('redo','重做','redo')}
+        <span className="quick-divider"/>
+        {SELECT_MENU_ITEMS.filter(([key]) => key !== 'node-selection' && isToggleAction(key))
+          .map(([key,label,icon]) => quickButton(key,label,icon))}
+        <Dropdown classNames={{root:'selection-dropdown'}} trigger={['click']} open={quickSelOpen} onOpenChange={setQuickSelOpen} menu={{selectable:true,selectedKeys:selMode?[selMode]:[],items:SELECT_MENU_ITEMS.map(([key,label,icon])=>({key,label,icon:<Icon name={icon}/>})),onClick:({key})=>{act(key);setQuickSelOpen(false)}}}><button className={selMode === 'node-selection' ? 'plain quick-selection is-toggled' : 'plain'} aria-expanded={quickSelOpen} aria-label={selLabel?`选择方式 · 当前${selLabel}`:'选择方式'}>{selMode === 'node-selection' && <Icon name="node"/>}<Chevron dir={quickSelOpen?'up':'down'}/></button></Dropdown>
         <button className={`plain ${appendSelection?'is-toggled':''}`} aria-label="追加选择" aria-pressed={appendSelection} onClick={()=>act('append-selection')}><Icon name="plus"/></button>
         <span className="quick-divider"/>
         <Checkbox checked={display.nodeLabels} onChange={e=>setDisplay(v=>({...v,nodeLabels:e.target.checked}))}>节点编号</Checkbox>
         <Checkbox checked={display.elementLabels} onChange={e=>setDisplay(v=>({...v,elementLabels:e.target.checked}))}>单元编号</Checkbox>
-        <Button type="text" className={displayOpen?"is-active":""} icon={<Icon name="settings"/>} onClick={()=>act("display-settings")}>显示设置</Button>
+        <Button type="text" className={displayOpen?"is-active":""} icon={<Icon name="displaySettings"/>} onClick={()=>act("display-settings")}>显示设置</Button>
         <label className="quick-opacity">透明度<Select aria-label="模型透明度" value={Math.round((1-modelOpacity)*100)} options={[0,25,50,75].map(value=>({value,label:value+'%'}))} onChange={n=>setModelOpacity(1-n/100)}/></label><span className="grow"/>
         <Button type="text" className={samplesOpen?"is-active":""} onClick={()=>setSamplesOpen(true)}>设计对比</Button><Tooltip title="图标配色对照"><Select aria-label="图标配色" value={iconTone} onChange={setIconTone} options={[{value:'blue',label:'纯蓝图标'},{value:'accent',label:'蓝＋红图标'}]}/></Tooltip>
       </div>
@@ -2067,7 +2116,7 @@ function Workspace() {
                           () => bridge.current?.zoom(1 / 1.2),
                         ],
                         ["fit", "复位视角", () => bridge.current?.reset()],
-                        ["eye", "显示设置", () => act("display-settings")],
+                        ["displaySettings", "显示设置", () => act("display-settings")],
                         ["activate", "激活选中单元", () => setActivation(true)],
                         [
                           "deactivate",

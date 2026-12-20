@@ -13,7 +13,9 @@ const backup=path.join(outputs,'_backup-20260928-图标优化前/src');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // Labels: catalog commands first, then interface-only glyphs.
-const EXTRA={info:'信息',help:'使用说明',warning:'警告',error:'错误',success:'成功',check:'模型检查',node:'节点',geometry:'几何',element:'梁单元',load:'荷载',edit:'编辑',thickness:'厚度',close:'关闭',search:'搜索',plus:'新增',minimize:'最小化',maximize:'最大化',chevronDown:'展开 / 下拉',chevronUp:'收起',chevronRight:'进入',chevronsLeft:'收起面板',panelLeft:'展开模型面板',send:'发送',user:'用户',delete:'删除',grid:'网格',layout:'模型面板',force:'内力图',zoomOut:'缩小',fit:'复位视角',cube:'三维模型',table:'全部命令',new:'新建项目',open:'打开项目',save:'保存项目',undo:'撤销',redo:'重做',run:'运行分析',chart:'分析结果',displacement:'位移结果',stress:'应力结果',strain:'应变结果',section:'截面',material:'材料',boundary:'支座约束',beamLoad:'梁单元荷载',temperature:'温度荷载',prestress:'预应力',library:'参数定义',property:'属性参数',copy:'复制',export:'导出'};
+const EXTRA={
+ activateAll:'全部激活',crossSelect:'交叉线选择',deselect:'点选取消',boxDeselect:'框选取消',
+ spring:'弹簧',displaySettings:'显示设置',outline:'轮廓线',nodeId:'节点编号',elementId:'单元编号',springId:'弹簧编号',extremum:'极值',distP2P:'点到点距离',distP2L:'点到线距离',nodeMerge:'合并节点',tableSupport:'支承表格',tableSpring:'弹簧表格',tableRigid:'刚性连接表格',polygon:'多边形选择',info:'信息',help:'使用说明',warning:'警告',error:'错误',success:'成功',check:'模型检查',node:'节点',geometry:'几何',element:'梁单元',load:'荷载',edit:'编辑',thickness:'厚度',close:'关闭',search:'搜索',plus:'新增',minimize:'最小化',maximize:'最大化',chevronDown:'展开 / 下拉',chevronUp:'收起',chevronRight:'进入',chevronsLeft:'收起面板',panelLeft:'展开模型面板',send:'发送',user:'用户',delete:'删除',grid:'网格',layout:'模型面板',force:'内力图',zoomOut:'缩小',fit:'复位视角',cube:'三维模型',table:'全部命令',new:'新建项目',open:'打开项目',save:'保存项目',undo:'撤销',redo:'重做',run:'运行分析',chart:'分析结果',displacement:'位移结果',stress:'应力结果',strain:'应变结果',section:'截面',material:'材料',boundary:'支座约束',beamLoad:'梁单元荷载',temperature:'温度荷载',prestress:'预应力',library:'参数定义',property:'属性参数',copy:'复制',export:'导出'};
 const uses={};
 for(const c of catalog){(uses[c.icon]??=new Set()).add(c.label);}
 const labelOf=k=>EXTRA[k]||[...(uses[k]||[])][0]||k;
@@ -50,13 +52,14 @@ const newAiBytes=aiMarkSvgString({standalone:true}).length;
 const EXAMPLES={geo:['nodeAdd','bridgeType','front'],sel:['select','boxSelect','invert'],prop:['section','material','steel'],bnd:['boundary','spring','rigid'],load:['beamLoad','temperature','vehicle'],ana:['job','stages'],res:['stress','displacement','force'],file:['open','save','export'],ok:['run','check','activate'],warn:['warning'],del:['delete','error'],mute:['deactivate'],ui:['search','undo','close']};
 const count=c=>keys.filter(k=>GLYPHS[k].c===c).length;
 
-const data=Object.fromEntries(['ai',...keys].map(k=>[k,{n:k==='ai'?'AI 建模助手':labelOf(k),u:k==='ai'?['顶部 AI 入口','AI 面板标题','欢迎卡片','对话头像']:usesOf(k),c:k==='ai'?'ai':GLYPHS[k].c,l:k==='ai'?['渐变描边','顶面填充','星芒']:LAYERS.filter(([l])=>GLYPHS[k][l]).map(([l])=>layerNames[l]),svg:k==='ai'?aiMarkSvgString({standalone:true}):glyphSvgString(k,{standalone:true})}]));
+const data=Object.fromEntries(['ai',...keys].map(k=>[k,{n:k==='ai'?'AI 建模助手':labelOf(k),u:k==='ai'?['顶部 AI 入口','AI 面板标题','欢迎卡片','对话头像']:usesOf(k),c:k==='ai'?'ai':GLYPHS[k].c,l:k==='ai'?['渐变描边','顶面填充','星芒']:LAYERS.filter(([l])=>GLYPHS[k][l]).map(([l])=>layerNames[l]),svg:k==='ai'?aiMarkSvgString({standalone:true}):glyphSvgString(k,{standalone:true,tone:'brand'}),accent:k==='ai'?aiMarkSvgString({standalone:true}):glyphSvgString(k,{standalone:true,tone:'accent'}),duo:k==='ai'?aiMarkSvgString({standalone:true}):glyphSvgString(k,{standalone:true})}]));
 const catMeta={...CATEGORIES,ai:{label:'AI',color:'#2468C9'}};
 
-const tile=k=>{const d=data[k];return `<button type="button" class="tile" data-key="${k}" data-cat="${d.c}" data-q="${esc((k+' '+d.n+' '+d.u.join(' ')).toLowerCase())}" aria-label="${esc(d.n)}（${k}）">${liveSvg(k)}<span class="tile-name">${esc(d.n)}</span><code>${k}</code></button>`;};
+const newIcons=new Set(['activateAll','crossSelect','deselect','boxDeselect']);
+const tile=k=>{const d=data[k];return `<button type="button" class="tile" data-key="${k}" data-cat="${d.c}" data-new="${newIcons.has(k)}" data-q="${esc((k+' '+d.n+' '+d.u.join(' ')).toLowerCase())}" aria-label="${esc(d.n)}（${k}）">${newIcons.has(k)?'<span class="new-badge">新加入</span>':''}${liveSvg(k)}<span class="tile-name">${esc(d.n)}</span><code>${k}</code></button>`;};
 const groups=[['ai',['ai']],...ORDER.map(c=>[c,keys.filter(k=>GLYPHS[k].c===c)])].filter(([,ks])=>ks.length);
 
-const today='2026-09-28';
+const today='2026-11-08';
 const head=`<title>Base CAE 图标库</title>
 <meta name="description" content="Base CAE 桥梁工程工作台的双色调线性图标与 AI 建模标识规范。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,6 +107,13 @@ section{padding-top:56px;display:flex;flex-direction:column;gap:20px;scroll-marg
 .glyph .gl-a,.glyph .gl-h{stroke:var(--ia)}.glyph .gl-s{fill:var(--ia);stroke:none}
 .glyph .gl-b{stroke:#2468c9}.glyph .gl-r{stroke:#e5484d}.glyph .gl-g{stroke:#2ba471}
 .mono-set .glyph{--ia:currentColor;--ifc:currentColor}.mono-set .glyph .gl-f{fill-opacity:.1}.mono-set .glyph :is(.gl-b,.gl-r,.gl-g){stroke:currentColor}.mono-set .glyph .gl-gf{fill:currentColor;fill-opacity:.12}
+body.tone-blue,body.tone-accent{--bt:#123F91}
+body.tone-blue .glyph,body.tone-accent .glyph{color:var(--bt)}
+body.tone-blue .glyph [class^="gl-"],body.tone-accent .glyph [class^="gl-"]{stroke:var(--bt)}
+body.tone-blue .glyph .gl-f,body.tone-accent .glyph .gl-f{fill:var(--bt);fill-opacity:.1;stroke:none}
+body.tone-blue .glyph .gl-gf,body.tone-accent .glyph .gl-gf{fill:var(--bt);fill-opacity:.12;stroke:none}
+body.tone-blue .glyph .gl-s,body.tone-accent .glyph .gl-s{fill:var(--bt);stroke:none}
+body.tone-accent .glyph :is(.gl-a,.gl-r){stroke:#C5464A}
 .ai-mark .ai-mark-cube{stroke-width:1.6}
 .specimen{background:var(--specimen);color:var(--specimen-ink);border:1px solid var(--line);border-radius:10px}
 .grid-bg{position:absolute;inset:0;width:100%;height:100%}
@@ -197,7 +207,8 @@ section{padding-top:56px;display:flex;flex-direction:column;gap:20px;scroll-marg
 .group h3 i{width:10px;height:10px;border-radius:3px;display:block}
 .group h3 small{font-weight:400;color:var(--muted);font-size:12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--specimen);color:var(--specimen-ink);cursor:pointer;font:inherit;min-width:0}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--specimen);color:var(--specimen-ink);cursor:pointer;font:inherit;min-width:0}
+.new-badge{position:absolute;top:5px;right:5px;padding:2px 5px;border-radius:4px;background:#e8f2ff;color:#13559d;font-size:10px;line-height:1.3}
 .tile:hover{border-color:#9fc0ec}
 .tile[aria-current="true"]{border-color:#2468c9;box-shadow:0 0 0 2px rgba(36,104,201,.18)}
 .tile>svg{width:var(--gs,24px);height:var(--gs,24px);margin-block:calc((32px - var(--gs,24px))/2)}
@@ -235,10 +246,11 @@ const swatchRow=c=>{const m=CATEGORIES[c];const color=m.color==='currentColor'?'
 
 const body=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${GLYPH_DEFS}</defs></svg>
 <div class="wrap">
+<a href="./Base-CAE-导航.html" style="display:inline-block;margin:16px 0;color:#174992;text-decoration:none;font-size:14px">← 返回导航</a>
 <header class="masthead">
  <div>
   <div class="eyebrow">BASE CAE · 桥梁工程工作台</div>
-  <h1>图标库 <span>v2</span></h1>
+  <h1>图标库 <span>v3</span></h1>
   <p class="lead">面向 Qt 桌面端的双色调线性图标。线稿保持中性，强调色表达工程语义：对象、属性、边界、荷载、选择与结果各有固定色系，与三维视口中的支座绿、选中金和结果云图一一对应。</p>
  </div>
  <dl class="titleblock">
@@ -315,8 +327,8 @@ ${COMPARE.length?`<section id="compare">
  <div class="toolbar">
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="${GLYPHS.search.d}"/></svg><input id="q" type="search" placeholder="搜索中文名或图标名，如：荷载、section" autocomplete="off" aria-label="搜索图标"></label>
   <span><span class="seg-label">尺寸</span><span class="seg" id="size">${[16,21,24,32].map(s=>`<button type="button" data-size="${s}" aria-pressed="${s===24}">${s}</button>`).join('')}</span></span>
-  <span class="seg" id="style"><button type="button" data-style="duo" aria-pressed="true">双色</button><button type="button" data-style="mono" aria-pressed="false">单色</button></span>
-  <div class="chips" id="cats"><button type="button" class="chip" data-cat="all" aria-pressed="true">全部</button>${groups.map(([c])=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="false"><i style="background:${c==='ai'?'linear-gradient(135deg,#1496DB,#F5B544)':(catMeta[c].fill||catMeta[c].color).replace('currentColor','#3A475A')}"></i>${catMeta[c].label}</button>`).join('')}</div>
+  <span class="seg" id="style"><button type="button" data-style="blue" aria-pressed="true">纯蓝（原型）</button><button type="button" data-style="accent" aria-pressed="false">蓝＋红</button><button type="button" data-style="duo" aria-pressed="false">多色语义</button></span>
+  <div class="chips" id="cats"><button type="button" class="chip" data-cat="all" aria-pressed="true">全部</button><button type="button" class="chip" data-cat="new" aria-pressed="false">新加入</button>${groups.map(([c])=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="false"><i style="background:${c==='ai'?'linear-gradient(135deg,#1496DB,#F5B544)':(catMeta[c].fill||catMeta[c].color).replace('currentColor','#3A475A')}"></i>${catMeta[c].label}</button>`).join('')}</div>
   <span class="shown" id="shown">显示 ${keys.length+1} 个</span>
  </div>
  <div class="lib">
@@ -334,6 +346,8 @@ ${COMPARE.length?`<section id="compare">
    </dl>
    <div class="sizes specimen" id="d-sizes"></div>
    <div class="actions"><button type="button" class="btn primary" id="copy-svg">复制 SVG</button><button type="button" class="btn" id="copy-key">复制名称</button></div>
+   <div class="actions dl"><button type="button" class="btn primary" id="dl-svg">下载 SVG（原型同款 · 纯蓝）</button><button type="button" class="btn" id="dl-accent">下载 SVG（蓝＋红）</button><button type="button" class="btn" id="dl-duo">下载 SVG（多色语义）</button></div>
+   <div class="actions dl"><button type="button" class="btn" id="dl-all">打包全部 · 纯蓝（zip）</button><button type="button" class="btn" id="dl-all-accent">打包全部 · 蓝＋红（zip）</button><button type="button" class="btn" id="dl-all-duo">打包全部 · 多色语义（zip）</button></div>
    <textarea class="fallback" id="fallback" hidden readonly aria-label="SVG 源码"></textarea>
   </aside>
  </div>
@@ -347,11 +361,11 @@ ${COMPARE.length?`<section id="compare">
 (function(){
  var payload=JSON.parse(document.getElementById('icon-data').textContent);var DATA=payload.data,CATS=payload.cats;
  var groups=document.getElementById('groups'),q=document.getElementById('q'),shown=document.getElementById('shown'),empty=document.getElementById('empty');
- var state={cat:'all',size:24,style:'duo',key:'section'};
+ var state={cat:'all',size:24,style:'blue',key:'section'};
  function applyFilter(){
   var text=q.value.trim().toLowerCase(),total=0;
   groups.querySelectorAll('.group').forEach(function(g){
-   var any=0;g.querySelectorAll('.tile').forEach(function(t){var ok=(state.cat==='all'||t.dataset.cat===state.cat)&&(!text||t.dataset.q.indexOf(text)>-1);t.hidden=!ok;if(ok)any++;});
+   var any=0;g.querySelectorAll('.tile').forEach(function(t){var ok=(state.cat==='all'||(state.cat==='new'?t.dataset.new==='true':t.dataset.cat===state.cat))&&(!text||t.dataset.q.indexOf(text)>-1);t.hidden=!ok;if(ok)any++;});
    g.hidden=!any;total+=any;
   });
   shown.textContent='显示 '+total+' 个';empty.hidden=total>0;
@@ -360,7 +374,7 @@ ${COMPARE.length?`<section id="compare">
  q.addEventListener('input',applyFilter);
  document.getElementById('cats').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.cat=b.dataset.cat;press(this,'cat',state.cat);applyFilter();});
  document.getElementById('size').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.size=+b.dataset.size;press(this,'size',state.size);groups.style.setProperty('--gs',state.size+'px');});
- document.getElementById('style').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.style=b.dataset.style;press(this,'style',state.style);document.body.classList.toggle('mono-set',state.style==='mono');});
+ document.getElementById('style').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.style=b.dataset.style;press(this,'style',state.style);document.body.classList.remove('tone-blue','tone-accent');if(state.style!=='duo')document.body.classList.add('tone-'+state.style);});
  function tileSvg(key){var t=groups.querySelector('.tile[data-key="'+key+'"] svg');return t?t.outerHTML:'';}
  function select(key,scroll){
   var d=DATA[key];if(!d)return;state.key=key;
@@ -387,11 +401,37 @@ ${COMPARE.length?`<section id="compare">
  }
  document.getElementById('copy-svg').addEventListener('click',function(){copy(DATA[state.key].svg,'SVG ');});
  document.getElementById('copy-key').addEventListener('click',function(){copy(state.key,'名称 ');});
+ function dl(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);say('已下载 '+name);}
+ function svgBlob(t){return new Blob([t],{type:'image/svg+xml'});}
+ var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return function(b){var r=-1;for(var i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return (r^-1)>>>0;};})();
+ function zip(files){var enc=new TextEncoder(),parts=[],cd=[],off=0;
+  function u16(v){return [v&255,v>>>8&255];}function u32(v){return [v&255,v>>>8&255,v>>>16&255,v>>>24&255];}
+  files.forEach(function(f){var nm=enc.encode(f.name),data=enc.encode(f.data),crc=CRC(data);
+   var lh=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(nm.length),u16(0));
+   parts.push(new Uint8Array(lh),nm,data);
+   cd.push([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off)),nm);
+   off+=lh.length+nm.length+data.length;});
+  var cdSize=0,cdParts=[];cd.forEach(function(x,i){});
+  files.forEach(function(f,i){var nm=enc.encode(f.name);var h=cd[i];});
+  return {parts:parts,cd:cd,off:off,n:files.length};}
+ function buildZip(files){var z=zip(files),enc=new TextEncoder(),out=z.parts.slice(),size=0;
+  for(var i=0;i<z.cd.length;i+=2){out.push(new Uint8Array(z.cd[i]),z.cd[i+1]);size+=z.cd[i].length+z.cd[i+1].length;}
+  function u16(v){return [v&255,v>>>8&255];}function u32(v){return [v&255,v>>>8&255,v>>>16&255,v>>>24&255];}
+  out.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(z.n),u16(z.n),u32(size),u32(z.off),u16(0))));
+  return new Blob(out,{type:'application/zip'});}
+ function fileName(k,suffix){return k+(suffix||'')+'.svg';}
+ document.getElementById('dl-svg').addEventListener('click',function(){dl(fileName(state.key),svgBlob(DATA[state.key].svg));});
+ document.getElementById('dl-accent').addEventListener('click',function(){dl(fileName(state.key,'-accent'),svgBlob(DATA[state.key].accent));});
+ document.getElementById('dl-duo').addEventListener('click',function(){dl(fileName(state.key,'-duo'),svgBlob(DATA[state.key].duo));});
+ function all(field,suffix,zname){dl(zname,buildZip(Object.keys(DATA).map(function(k){return {name:'svg/'+fileName(k,suffix),data:DATA[k][field]};})));}
+ document.getElementById('dl-all').addEventListener('click',function(){all('svg','','Base-CAE-icons-svg-blue.zip');});
+ document.getElementById('dl-all-accent').addEventListener('click',function(){all('accent','-accent','Base-CAE-icons-svg-accent.zip');});
+ document.getElementById('dl-all-duo').addEventListener('click',function(){all('duo','-duo','Base-CAE-icons-svg-duo.zip');});
  select('section',false);
 })();
 </script>`;
 
-const localOut=path.join(root,'Base-CAE-v3-图标库.html');
-fs.writeFileSync(localOut,`<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n${head}\n</head>\n<body>\n${body}\n</body>\n</html>\n`);
+const localOut=path.join(root,'Base-CAE-图标库.html');
+fs.writeFileSync(localOut,`<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n${head}\n</head>\n<body class="tone-blue">\n${body}\n</body>\n</html>\n`);
 console.log('Wrote',localOut);
 if(process.env.ARTIFACT_OUT){fs.writeFileSync(process.env.ARTIFACT_OUT,`${head}\n${body}\n`);console.log('Wrote',process.env.ARTIFACT_OUT);}

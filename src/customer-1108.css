@@ -28,3 +28,21 @@
 .app-shell :is(.primary-pane-tabs,.viewport-head,.log-pane>.pane-head,.window-controls,.window-help) .glyph [class^="gl-"]{stroke:#FFFFFF!important}
 .app-shell :is(.primary-pane-tabs,.viewport-head,.log-pane>.pane-head,.window-controls,.window-help) .glyph :is(.gl-f,.gl-gf,.gl-s){fill:#FFFFFF!important;stroke:none!important}
 .app-shell :is(.primary-pane-tabs,.viewport-head,.log-pane>.pane-head,.back-to-menu) .chevron-svg{color:#FFFFFF!important}
+
+/* 2026-11 图标优化:文字角标层,随「纯蓝 / 蓝＋红」切换 */
+.glyph .gl-tx,.glyph .gl-tx-a{fill:var(--brand,#123F91);font-weight:700;font-family:Arial,"Helvetica Neue",sans-serif;stroke:none!important}
+.icon-accent .glyph .gl-tx-a{fill:#c5464a}
+.ant-btn-primary .glyph .gl-tx,.ant-btn-primary .glyph .gl-tx-a{fill:currentColor}
+
+/* 2026-11-08 tab unification: one navy-band tab language (active = soft light fill + light-blue underline, no boxed outline). */
+.app-shell :is(.primary-pane-tabs,.viewport-head,.log-pane>.pane-head) :is(button,.document-tab){border-radius:0!important;border:0!important;box-shadow:none;margin:0;position:relative;flex:none;white-space:nowrap;height:100%;display:inline-flex;align-items:center;gap:6px;padding:0 14px;font-weight:600}
+.app-shell .log-pane>.pane-head .compact-tabs{display:flex;align-items:stretch;gap:2px;height:100%}
+.app-shell .log-pane>.pane-head .compact-tabs button{padding:0 14px;overflow:visible}
+.app-shell .primary-pane-tabs button.active,.app-shell .viewport-head .document-tab:not(.inactive),.app-shell .log-pane>.pane-head .compact-tabs button.active{background:rgba(255,255,255,.14)!important;color:#FFFFFF!important;box-shadow:inset 0 -3px 0 #A7D5FF!important;border-bottom:0!important}
+.app-shell :is(.primary-pane-tabs,.viewport-head,.log-pane>.pane-head) :is(button,.document-tab):focus-visible{outline:0!important;box-shadow:inset 0 0 0 2px #A7D5FF!important}
+.app-shell .log-pane>.pane-head .compact-tabs .warning-count{margin-left:4px;flex:none}
+.app-shell .primary-pane-tabs .pane-close{margin-left:0;padding:0 12px}
+.app-shell .primary-pane-tabs .dock-caption{margin-left:auto;margin-right:6px;padding:0}
+.app-shell .project-subtabs.overflow-strip,.app-shell .editor-categories.overflow-strip{background:#F5F8FC}
+.app-shell .project-subtabs .overflow-track>button,.app-shell .editor-categories .overflow-track>button{border-radius:0!important;font-weight:500}
+.app-shell .project-subtabs .overflow-track>button.active,.app-shell .editor-categories .overflow-track>button.active{background:transparent!important;color:#07376B!important;font-weight:700;box-shadow:inset 0 -2px 0 #07376B}

@@ -252,3 +252,19 @@ Latest video brief supersedes historical instructions: labeled Ribbon; AI letter
 - 按客户红框及OSIS参考，将顶部标题栏/菜单栏、左右项目编辑标题栏、中央文档标签栏和底部信息标题栏统一深蓝#07376B。白色文字图标，选中标签白底深蓝字；Ribbon与内容区域配色保持。
 - 最新覆盖层为src/customer-1108.css，main.jsx最后加载。主视图区#EDF2F7。
 - 11.08补充标注：侧栏/文档/信息栏选中标签也用深蓝白字，仅细浅蓝底线表达选中；AI返回项目/编辑菜单栏同步深蓝，栏内图标图层全部白色（覆盖全局蓝红主题）。顶部主菜单选中白底规则保持。
+
+## 2026-11-08 客户图标优化汇总（32 项）
+- 依据《Base CAE图标优化汇总.docx》，只改文档点名的图标，其余不动。`src/ledger/icons.js` 手工改动，**不要再跑 `iso-icon-preview/bake-icons.mjs`**，否则会覆盖。
+- 替换 15 个：activate、deactivate、tendon、bridgeType、suspension、launching、archBridge、verticalBridge、nodeAdd/Move/Delete、renumber、elementAdd/Move/Delete。新增 19 个：displaySettings、hiddenLine、outline、nodeId、elementId、springId、extremum、distP2P、distP2L、nodeMerge、elementEdit、elementRenumber、unstressedLength、materialProps、isotherm、elasticLink、tableSupport、tableSpring、tableRigid。
+- 新增字形文字层 `t:[[x,y,fontSize,'text',accent?]]`（CommandIcon.jsx、glyph-svg.js、customer-1108.css 的 `.gl-tx`）。
+- 表格类图标 = 表体 + 右下角功能角标；悬索桥/拱桥/结构类型纯蓝；仅顶推、竖转用红色箭头表示施工方向。
+- nodeId、elementId、springId、extremum、distP2L、nodeMerge 目前只有图标，应用内无对应命令，未自行添加。
+
+## 2026-11-08 标签样式统一
+- 海军蓝标题带内的标签（侧栏主标签、三维模型文档标签、底部信息/警告/错误/Python）统一为：无边框方角，选中态 = 半透明白底 + 底部 3px 浅蓝线（#A7D5FF），标签 `flex:none` 不压缩，避免"警告"被相邻标签覆盖。
+- 侧栏子标签（表格/工作/分组/计算书）选中态 = 深蓝文字 + 底部 2px 深蓝线，无填充块。
+- 规则写在 `src/customer-1108.css` 末尾；改标签样式只改这一处。
+
+## 2026-12-20 选择与激活图标
+- 全部激活使用四角框内的方块，激活保留勾号。
+- 交叉线选择用斜线穿过两条构件线并标出交点。点选取消保留光标加叉，框选取消用虚线框加叉。

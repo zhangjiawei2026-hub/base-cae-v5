@@ -12,10 +12,22 @@ const AXES=[[1,0,0],[0,1,0],[0,0,1]],AXIS_COLORS=['#bb6868','#529777','#4989c2']
 const CORNER={c:36,len:24,text:31,head:6,wing:3};
 /* 九个标准视角的视线方向（与 NineViews 的 id 一一对应；阈值见 detectView） */
 const VIEW_DIRS={'iso-left':[-1,-1,.7],top:[0,0,1],'iso-right':[1,1,.7],'left-view':[-1,0,0],iso:[1,-1,.65],'right-view':[1,0,0],front:[0,-1,0],bottom:[0,0,-1],back:[0,1,0]};
+// Test finite screen segments, including endpoint touches and collinear overlap.
+function crossesSegment(a, b, c, d) {
+  if (c[2] < -1 || c[2] > 1 || d[2] < -1 || d[2] > 1) return false;
+  for (const axis of [0, 1]) {
+    if (Math.max(a[axis], b[axis]) < Math.min(c[axis], d[axis]) ||
+        Math.max(c[axis], d[axis]) < Math.min(a[axis], b[axis])) return false;
+  }
+  const side = (u, v, p) => (v[0]-u[0])*(p[1]-u[1]) - (v[1]-u[1])*(p[0]-u[0]);
+  return side(a,b,c)*side(a,b,d) <= 0 && side(c,d,a)*side(c,d,b) <= 0;
+}
+
 export const ProjectCanvas=forwardRef(function ProjectCanvas({model,selectedIds,nodeIds,hiddenIds,display,onSelectRange,onSelectNodes,selectionTarget,opacity,caseId,grid,resultView,onViewChange},ref){
  const host=useRef(),hint=useRef(),cornerEls=useRef({}),rt=useRef(),latest=useRef();latest.current={onSelectRange,onSelectNodes,selectionTarget,display};
  const viewChangeRef=useRef();viewChangeRef.current=onViewChange;
  const [polygon,setPolygon]=useState([]);
+ const [crossLine,setCrossLine]=useState(null);
  const [box,setBox]=useState(null),[stats,setStats]=useState({});
  const resultType=resultView?.type,resultStyle=resultView?.style;
  useImperativeHandle(ref,()=>({mode(t){if(rt.current){if(t!==rt.current.tool)rt.current.cancelSelection?.();rt.current.tool=t;rt.current.controls.enableRotate=t==='rotate';rt.current.controls.enablePan=t==='pan';rt.current.controls.mouseButtons.LEFT=t==='pan'?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE}},view(v){rt.current?.fit(v)},reset(){const a=rt.current;if(a)a.fit(a.view||'iso')},zoom(f){const a=rt.current;if(a){a.camera.position.sub(a.controls.target).multiplyScalar(1/f).add(a.controls.target);a.controls.update();a.render()}},screenshot(){const a=rt.current;if(a){a.render();const link=document.createElement('a');link.download='Base-CAE-模型.png';link.href=a.renderer.domElement.toDataURL();link.click()}}}),[]);
@@ -53,15 +65,29 @@ export const ProjectCanvas=forwardRef(function ProjectCanvas({model,selectedIds,
   if(typeof location!=='undefined'&&location.hash.includes('qa'))window.__bcCanvas=rt;
   a.fit=(v='iso')=>{if(!a.center)return;a.view=v;const direction=new THREE.Vector3(...(VIEW_DIRS[v]||VIEW_DIRS.iso)).normalize();camera.up.set(...(['top','bottom'].includes(v)?[0,1,0]:[0,0,1]));const right=new THREE.Vector3().crossVectors(direction,camera.up).normalize(),up=new THREE.Vector3().crossVectors(right,direction).normalize();const extent=d=>Math.abs(d.x)*a.size.x+Math.abs(d.y)*a.size.y+Math.abs(d.z)*a.size.z;const tangent=Math.tan(THREE.MathUtils.degToRad(17.5));const distance=Math.max(a.radius*.3,(Math.max(extent(up)/(2*tangent),extent(right)/(2*tangent*camera.aspect))+extent(direction)/2)*1.4);camera.position.copy(a.center).addScaledVector(direction,distance);camera.near=Math.max(a.radius/10000,.001);camera.far=distance*30;controls.target.copy(a.center);camera.updateProjectionMatrix();controls.update();render();viewChangeRef.current?.(v)};
   const resize=()=>{if(!el.clientWidth||!el.clientHeight)return;renderer.setSize(el.clientWidth,el.clientHeight);group.traverse(o=>{if(o.material?.isLineMaterial)o.material.resolution.set(el.clientWidth,el.clientHeight)});camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();render()};const ro=new ResizeObserver(resize);ro.observe(el);
-  let start=null,polygonPoints=[],lastPointerId=null;const point=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};const down=e=>{if(e.button!==0)return;lastPointerId=e.pointerId;start=point(e);if(a.tool==='polygon'){polygonPoints=[start];setPolygon(polygonPoints);renderer.domElement.setPointerCapture(e.pointerId)}if(a.tool==='box'){renderer.domElement.setPointerCapture(e.pointerId);setBox({x:start[0],y:start[1],w:0,h:0})}};
-  const move=e=>{if(start&&a.tool==='polygon'){polygonPoints=[...polygonPoints,point(e)];setPolygon(polygonPoints)}if(start&&a.tool==='box'){const p=point(e);setBox({x:Math.min(start[0],p[0]),y:Math.min(start[1],p[1]),w:Math.abs(start[0]-p[0]),h:Math.abs(start[1]-p[1])})}};
+  const boxMode = () => a.tool === 'box' || a.tool === 'box-deselect';
+  let start=null,polygonPoints=[],lastPointerId=null;const point=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};const down=e=>{if(e.button!==0)return;lastPointerId=e.pointerId;start=point(e);if(a.tool==='polygon'){polygonPoints=[start];setPolygon(polygonPoints);renderer.domElement.setPointerCapture(e.pointerId)}if(a.tool==='cross-select') renderer.domElement.setPointerCapture(e.pointerId);
+  if(boxMode()){renderer.domElement.setPointerCapture(e.pointerId);setBox({x:start[0],y:start[1],w:0,h:0})}};
+  const move=e=>{if(start&&a.tool==='polygon'){polygonPoints=[...polygonPoints,point(e)];setPolygon(polygonPoints)}if(start && a.tool==='cross-select') setCrossLine([start,point(e)]);
+  if(start && boxMode()){const p=point(e);setBox({x:Math.min(start[0],p[0]),y:Math.min(start[1],p[1]),w:Math.abs(start[0]-p[0]),h:Math.abs(start[1]-p[1])})}};
   const screen=p=>{const q=p.clone().project(camera);return [(q.x+1)*el.clientWidth/2,(1-q.y)*el.clientHeight/2,q.z]};
-  const cancelSelection=()=>{start=null;polygonPoints=[];setPolygon([]);setBox(null);if(lastPointerId!==null&&renderer.domElement.hasPointerCapture?.(lastPointerId))renderer.domElement.releasePointerCapture(lastPointerId)};
+  const cancelSelection=()=>{start=null;polygonPoints=[];setPolygon([]);setBox(null);setCrossLine(null);if(lastPointerId!==null&&renderer.domElement.hasPointerCapture?.(lastPointerId))renderer.domElement.releasePointerCapture(lastPointerId)};
   a.cancelSelection=cancelSelection;
   const up=e=>{if(!start)return;lastPointerId=e.pointerId;const p=point(e),from=start;start=null;setBox(null);const target=latest.current.selectionTarget,done=target==='node'?latest.current.onSelectNodes:latest.current.onSelectRange;
   if(a.tool==='polygon'){const points=polygonPoints;setPolygon([]);if(points.length<3)return;const inside=q=>{if(q[2]<-1||q[2]>1)return false;let yes=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [x,y]=points[i],[u,v]=points[j];if((y>q[1])!==(v>q[1])&&q[0]<(u-x)*(q[1]-y)/(v-y)+x)yes=!yes}return yes};done(target==='node'?[...a.nodePositions].filter(([,v])=>inside(screen(v))).map(([id])=>id):a.elements.filter(e=>inside(screen(a.nodePositions.get(e.nodeId1).clone().lerp(a.nodePositions.get(e.nodeId2),.5)))).map(e=>e.id));return}
-  if(a.tool==='box') {const inside=q=>q[2]>=-1&&q[2]<=1&&q[0]>=Math.min(from[0],p[0])&&q[0]<=Math.max(from[0],p[0])&&q[1]>=Math.min(from[1],p[1])&&q[1]<=Math.max(from[1],p[1]);done(target==='node'?[...a.nodePositions].filter(([,v])=>inside(screen(v))).map(([id])=>id):a.elements.filter(e=>inside(screen(a.nodePositions.get(e.nodeId1).clone().lerp(a.nodePositions.get(e.nodeId2),.5)))).map(e=>e.id));return}
-  if(a.tool!=='select'||Math.hypot(p[0]-from[0],p[1]-from[1])>4)return;
+  if (a.tool === 'cross-select') {
+    setCrossLine(null);
+    if (Math.hypot(p[0]-from[0],p[1]-from[1]) < 3) return;
+    const hits = a.elements.filter(element => {
+      const first = screen(a.nodePositions.get(element.nodeId1));
+      const last = screen(a.nodePositions.get(element.nodeId2));
+      return crossesSegment(from,p,first,last);
+    });
+    done(hits.map(element => element.id));
+    return;
+  }
+  if(boxMode()) {const inside=q=>q[2]>=-1&&q[2]<=1&&q[0]>=Math.min(from[0],p[0])&&q[0]<=Math.max(from[0],p[0])&&q[1]>=Math.min(from[1],p[1])&&q[1]<=Math.max(from[1],p[1]);done(target==='node'?[...a.nodePositions].filter(([,v])=>inside(screen(v))).map(([id])=>id):a.elements.filter(e=>inside(screen(a.nodePositions.get(e.nodeId1).clone().lerp(a.nodePositions.get(e.nodeId2),.5)))).map(e=>e.id));return}
+  if((a.tool!=='select' && a.tool!=='point-deselect')||Math.hypot(p[0]-from[0],p[1]-from[1])>4)return;
   if(target==='node'){const close=[...a.nodePositions].map(([id,v])=>{const q=screen(v);return [id,Math.hypot(q[0]-p[0],q[1]-p[1]),q[2]]}).filter(x=>x[1]<10&&x[2]>=-1&&x[2]<=1).sort((x,y)=>x[1]-y[1]);if(close.length)done([close[0][0]]);return}
   const ray=new THREE.Raycaster();ray.params.Line.threshold=a.radius*.005;ray.setFromCamera(new THREE.Vector2(p[0]/el.clientWidth*2-1,1-p[1]/el.clientHeight*2),camera);const hit=ray.intersectObjects(group.children).find(h=>h.object.userData.ids);if(hit)done([hit.object.userData.ids[Math.floor(hit.index/2)]]);
   };
@@ -103,5 +129,10 @@ export const ProjectCanvas=forwardRef(function ProjectCanvas({model,selectedIds,
   setStats({elements:data.elements.length,nodes:data.nodes.length,arrows,beamMarks,supportCount});a.render();if(!a.initialized){a.fit('front');a.initialized=true}
  },[model,selectedIds,nodeIds,hiddenIds,display,opacity,caseId,grid,resultType,resultStyle]);
  const issues=referenceIssues(model);
- return <>{display.corner!==false&&<svg ref={e=>{cornerEls.current.svg=e}} className="corner-indicator" viewBox="0 0 72 72" role="img" aria-label="角落方向指示（随视角变化，不是模型原点）"><circle cx={CORNER.c} cy={CORNER.c} r="2" fill="#78899c"/>{AXES.map((_,i)=><g key={i} stroke={AXIS_COLORS[i]} fill={AXIS_COLORS[i]}><line ref={e=>{cornerEls.current['line'+i]=e}} x1={CORNER.c} y1={CORNER.c} x2={CORNER.c} y2={CORNER.c} strokeWidth="1.5" strokeLinecap="round"/><polygon ref={e=>{cornerEls.current['head'+i]=e}} points="" stroke="none"/><text ref={e=>{cornerEls.current['text'+i]=e}} x={CORNER.c} y={CORNER.c} stroke="none" textAnchor="middle" dominantBaseline="central">{AXIS_NAMES[i]}</text></g>)}</svg>}<div className="real-canvas" ref={host} aria-label="当前工程线模型" data-visible-elements={stats.elements} data-visible-nodes={stats.nodes} data-beam-marks={stats.beamMarks} data-nodal-arrows={stats.arrows} data-supports={stats.supportCount} data-unmatched-loads={issues.beam+issues.node} data-result-style={resultStyle} data-result-type={resultType}/>{polygon.length>0&&<svg className="polygon-selection-overlay"><polygon points={polygon.map(p=>p.join(',')).join(' ')}/></svg>}{box&&<div className="project-selection-box" style={{left:box.x,top:box.y,width:box.w,height:box.h}}/>}<div ref={hint} className="label-density-hint" role="status">高密度：仅显示选中对象编号，放大后显示更多</div></>;
+ return <>{display.corner!==false&&<svg ref={e=>{cornerEls.current.svg=e}} className="corner-indicator" viewBox="0 0 72 72" role="img" aria-label="角落方向指示（随视角变化，不是模型原点）"><circle cx={CORNER.c} cy={CORNER.c} r="2" fill="#78899c"/>{AXES.map((_,i)=><g key={i} stroke={AXIS_COLORS[i]} fill={AXIS_COLORS[i]}><line ref={e=>{cornerEls.current['line'+i]=e}} x1={CORNER.c} y1={CORNER.c} x2={CORNER.c} y2={CORNER.c} strokeWidth="1.5" strokeLinecap="round"/><polygon ref={e=>{cornerEls.current['head'+i]=e}} points="" stroke="none"/><text ref={e=>{cornerEls.current['text'+i]=e}} x={CORNER.c} y={CORNER.c} stroke="none" textAnchor="middle" dominantBaseline="central">{AXIS_NAMES[i]}</text></g>)}</svg>}<div className="real-canvas" ref={host} aria-label="当前工程线模型" data-visible-elements={stats.elements} data-visible-nodes={stats.nodes} data-beam-marks={stats.beamMarks} data-nodal-arrows={stats.arrows} data-supports={stats.supportCount} data-unmatched-loads={issues.beam+issues.node} data-result-style={resultStyle} data-result-type={resultType}/>{crossLine && (
+    <svg className="polygon-selection-overlay" aria-hidden="true">
+      <line x1={crossLine[0][0]} y1={crossLine[0][1]} x2={crossLine[1][0]} y2={crossLine[1][1]}
+        stroke="#c5464a" strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+  )}{polygon.length>0&&<svg className="polygon-selection-overlay"><polygon points={polygon.map(p=>p.join(',')).join(' ')}/></svg>}{box&&<div className="project-selection-box" style={{left:box.x,top:box.y,width:box.w,height:box.h}}/>}<div ref={hint} className="label-density-hint" role="status">高密度：仅显示选中对象编号，放大后显示更多</div></>;
 });

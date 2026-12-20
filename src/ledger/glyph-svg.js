@@ -12,7 +12,8 @@ export function aiMarkSvgString({size=24,stroke=1.6,className='',standalone=fals
 
 // Standalone export inlines colours so a copied SVG renders without the page stylesheet.
 const PALETTE={sel:['#D99A1E','#F5B544',.4],geo:['#2468C9','#2468C9',.14],prop:['#1496DB','#1496DB',.14],bnd:['#2E9E6A','#2E9E6A',.16],load:['#E97857','#E97857',.18],ana:['#2468C9','#2468C9',.14],res:['#1496DB','#1496DB',.14],file:['#2468C9','#2468C9',.14],ok:['#2BA471','#2BA471',.16],warn:['#E97857','#E97857',.16],del:['#E5484D','#E5484D',.14],mute:['#8A94A6','#8A94A6',.16],ui:['#3A475A','#3A475A',.14]};
-export function glyphSvgString(name,{size=24,standalone=false,mono=false,ink='#3A475A'}={}){
+export function glyphSvgString(name,{size=24,standalone=false,mono=false,ink='#3A475A',tone=''}={}){
+ if(tone&&name!=='ai'&&GLYPHS[name])return toneSvg(name,tone,size);
  if(name==='ai')return aiMarkSvgString({size,standalone});
  const g=GLYPHS[name];if(!g)return '';
  const [acc,fillC,op]=mono?[ink,ink,.12]:PALETTE[g.c]||PALETTE.geo;
@@ -30,5 +31,16 @@ export function glyphSvgString(name,{size=24,standalone=false,mono=false,ink='#3
  };
  const defs=standalone&&g.gf&&!mono?`<defs>${GLYPH_DEFS.split('</linearGradient>')[0]}</linearGradient></defs>`:'';
  const body=LAYERS.filter(([k])=>g[k]).map(([k,cls])=>`<path d="${g[k]}" ${attrs[cls]}/>`).join('');
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${defs}${body}</svg>`;
+ const txt=(g.t||[]).map(([x,y,fs,v,a])=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="${a&&!mono?'#E5484D':ink}">${esc(v)}</text>`).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${defs}${body}${txt}</svg>`;
+}
+
+// Prototype look: one brand colour for every layer ('brand' = 纯蓝图标), or brand + red for add/remove marks ('accent' = 蓝＋红图标).
+const BRAND='#123F91',RED='#C5464A';
+function toneSvg(name,tone,size){
+ const g=GLYPHS[name],red=tone==='accent';
+ const attrs={'gl-f':`fill="${BRAND}" fill-opacity=".1" fill-rule="evenodd" stroke="none"`,'gl-gf':`fill="${BRAND}" fill-opacity=".12" stroke="none"`,'gl-d':`stroke="${BRAND}"`,'gl-n':`stroke="${BRAND}" stroke-dasharray="2 2.2"`,'gl-h':`stroke="${BRAND}" stroke-dasharray="2 2.2"`,'gl-a':`stroke="${red?RED:BRAND}"`,'gl-s':`fill="${BRAND}" stroke="none"`,'gl-b':`stroke="${BRAND}"`,'gl-r':`stroke="${red?RED:BRAND}"`,'gl-g':`stroke="${BRAND}"`};
+ const body=LAYERS.filter(([k])=>g[k]).map(([k,cls])=>`<path d="${g[k]}" ${attrs[cls]}/>`).join('');
+ const txt=(g.t||[]).map(([x,y,fs,v,a])=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="700" font-family="Arial,sans-serif" text-anchor="middle" stroke="none" fill="${a&&red?RED:BRAND}">${esc(v)}</text>`).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}${txt}</svg>`;
 }

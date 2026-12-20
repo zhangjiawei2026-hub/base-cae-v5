@@ -46,6 +46,7 @@ export function CommandIcon({name,className='',...props}){
  const g=GLYPHS[name];if(!g)return null;
  return <svg {...props} className={`command-icon glyph gc-${g.c} ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
   {LAYERS.filter(([k])=>g[k]).map(([k,cls])=><path key={k} className={cls} d={g[k]}/>)}
+  {g.t&&g.t.map(([x,y,fs,v,acc],i)=><text key={i} className={acc?'gl-tx gl-tx-a':'gl-tx'} x={x} y={y} fontSize={fs} textAnchor="middle" stroke="none">{v}</text>)}
   {['loadcase','combination','movingCase'].includes(name)&&<text x="17" y="22" fontSize="7" fontWeight="700" stroke="none" fill="#3a475a" textAnchor="middle">LC</text>}
  </svg>;
 }

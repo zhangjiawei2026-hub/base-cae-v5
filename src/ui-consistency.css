@@ -437,3 +437,10 @@ body { color: var(--ui-text); }
 .app-shell .log-body .log-severity{display:inline-flex;align-items:center;gap:6px;line-height:20px;vertical-align:middle;white-space:nowrap}
 .app-shell .log-body .log-severity>.sev-icon{display:block;flex:0 0 14px;width:14px;height:14px;margin:0;vertical-align:initial;color:var(--ui-brand)}
 .app-shell .log-body .log-severity>span{display:block;line-height:20px}
+
+@media (max-width: 1399px) {
+  .app-shell.revision-v5 .quick-toolbar {
+    gap: 2px;
+    padding-inline: 8px;
+  }
+}
